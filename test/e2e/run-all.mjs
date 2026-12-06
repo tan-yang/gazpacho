@@ -45,6 +45,7 @@ function run(script, args, env = {}) {
 const stages = [
   { label: 'Extension behaviour (production build)', script: 'extension.mjs', args: [dist], port: '9333' },
   { label: 'Browser restart survival', script: 'restart.mjs', args: [dist], port: '9339' },
+  { label: 'Backup export / import round trip', script: 'backup.mjs', args: [dist], port: '9344' },
 ];
 
 // The dev-cycle harness needs a compressed-time build; build it into a temp dir.
