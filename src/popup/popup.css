@@ -286,7 +286,8 @@ body {
     --bg: #1d1613;
     --fg: #f6ece4;
     --muted: #b3a094;
-    --track: #3a2c25;
+    /* Visible against the dark card: #3a2c25 was nearly invisible as a dial track. */
+    --track: #4b3a31;
     --paused: #9aa3af;
     /* A lighter red: #b91c1c on this background is only 2.8:1, below AA. */
     --work: #f87171;
