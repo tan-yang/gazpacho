@@ -288,6 +288,30 @@ body {
     --muted: #b3a094;
     --track: #3a2c25;
     --paused: #9aa3af;
+    /* A lighter red: #b91c1c on this background is only 2.8:1, below AA. */
+    --work: #f87171;
+    --short: #4ade80;
+    --long: #2dd4bf;
+  }
+
+  .brand {
+    color: var(--work);
+  }
+
+  /* The dark-mode accent is a light red, so the primary button needs dark text. */
+  .control.primary {
+    color: #2a1a12;
+    box-shadow: 0 6px 16px rgb(0 0 0 / 32%);
+  }
+
+  .control.primary:hover {
+    background: #fca5a5;
+    color: #2a1a12;
+  }
+
+  .app[data-status='paused'] .control.primary {
+    background: var(--paused);
+    color: #1d1613;
   }
 
   .warning {

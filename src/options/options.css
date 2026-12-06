@@ -405,6 +405,13 @@ button.ghost {
     --muted: #b3a094;
     --line: #3a2c25;
     --accent-weak: #3d1f1d;
+    /* A lighter accent: #b91c1c on this background is under 3:1 even for large text. */
+    --accent: #f87171;
+  }
+
+  .danger-button {
+    color: #fca5a5;
+    border-color: #7f2d2d;
   }
 
   input[type='number'],
@@ -418,6 +425,14 @@ button.ghost {
   button:hover,
   .file-button:hover {
     background: #33251f;
+  }
+
+  .bar {
+    background: var(--accent);
+  }
+
+  .switch input:checked + .switch-track {
+    background: #b91c1c;
   }
 
   .banner {
