@@ -1,0 +1,127 @@
+# Gazpacho — Pomodoro Timer
+
+> Marinara is a tomato sauce. Gazpacho is a cold tomato soup. Same tomato, served cold.
+
+A free Pomodoro timer for Chrome. No account, no ads, no tracking, no paywall — history and
+statistics are free, forever.
+
+## What it does
+
+- **25/5/15 cycles, fully customizable.** Focus, short break and long break lengths are
+  each adjustable from 1 to 1440 minutes, and you choose how many focus sessions come
+  before a long break (1–24). Nothing here is behind a paywall.
+- **Countdown in the toolbar badge**, so you can see where you are without opening anything.
+- **Timestamps, not ticks.** The timer stores an end time and computes the remainder from
+  the wall clock. Suspending the browser, closing the popup, or sleeping the laptop does
+  not make it drift.
+- **Pause and resume that work.** Pausing stores the remainder, clears every scheduled
+  wake-up, and resuming rebuilds the end time from that remainder. A paused timer never
+  jumps to zero and never counts a session it did not finish.
+- **History you can export.** Completed focus sessions are stored on your device, grouped
+  by local calendar day, with a 14-day chart, today/week/month counts, and CSV or JSON
+  export plus import. Export is the backup; nothing leaves your machine.
+- **Tick and chimes generated with WebAudio.** No audio files ship with the extension.
+- **Desktop notifications** when a phase ends.
+- **Keyboard shortcuts:** start/pause, reset, skip.
+- **Optional auto-start** of the next phase (off by default).
+- **Settings sync** through `chrome.storage.sync` on your own Google account. History stays
+  local and is never synced.
+
+## Permissions, and why each one exists
+
+| Permission      | Why                                                                     |
+| --------------- | ----------------------------------------------------------------------- |
+| `alarms`        | Ring on time when Chrome suspends the extension's service worker        |
+| `storage`       | Your settings and history, on your device                               |
+| `notifications` | Tell you a session ended                                                |
+| `offscreen`     | Play sounds, which a Manifest V3 service worker cannot do               |
+
+No `tabs`, no `history`, no `webNavigation`, no host permissions, no content scripts.
+
+## What we will never do
+
+- Charge for history or statistics
+- Require an account
+- Show ads
+- Sell your data
+- Add tracking or analytics of any kind
+
+## How the timing works
+
+A Manifest V3 service worker is killed after ~30 seconds of inactivity, so a `setInterval`
+countdown silently stops existing. Gazpacho keeps its own schedule:
+
+1. Starting a phase stores `endTime = now + duration` in `chrome.storage.local`.
+2. A `gz.phase` alarm is set for `endTime`. That alarm wakes the service worker, so the
+   phase settles on time even if the worker had been suspended for the whole session.
+3. A single-shot `gz.badge` alarm is chained to each moment the toolbar digit changes,
+   recomputed from the wall clock every time. It draws the badge and, inside the last
+   90 seconds, arms a `setTimeout` for sub-second precision.
+4. Whenever the worker wakes up for any reason it reconciles: if the phase is already over,
+   it settles it against the stored end time; otherwise it re-arms both alarms.
+
+Completion is a single storage write holding both the new timer state and the finished
+session, keyed by the phase end time. A duplicate alarm, a duplicated `setTimeout` or a
+page opened at the wrong moment therefore cannot count the same session twice.
+
+Time follows the system clock. If you change your clock, the remaining time follows it,
+clamped to `[0, phase length]` — it can be wrong by up to one phase, but it can never go
+negative, freeze, or show hours of nonsense.
+
+## Development
+
+```bash
+npm install
+npm test          # unit + integration tests (vitest)
+npm run typecheck
+npm run build     # -> dist/
+npm run check     # pre-publish guard: permissions, size, no audio, no remote URLs
+npm run verify    # typecheck + tests + build + check
+```
+
+Load `dist/` from `chrome://extensions` with Developer mode and "Load unpacked".
+
+`npm run build:dev` compiles a build where one "minute" is one real second, so a full
+25/5/15 cycle is testable by hand in under a minute. The package check refuses dev builds.
+
+### Layout
+
+```
+src/core/       pure logic (settings, cycle, state machine, badge, history, sound spec)
+src/background/ service worker: storage, alarms, runner, offscreen lifecycle
+src/offscreen/  WebAudio host (tick + chimes)
+src/popup/      single-screen popup
+src/options/    intervals, sound, history, export/import
+test/           vitest suites, including a fake chrome and runner integration tests
+scripts/        build, package guard, zip
+```
+
+Everything that decides *what happens* lives in `src/core` and is a pure function of
+`(state, event, now, settings)`. Everything that *does* something lives in
+`src/background/runner.ts`. That split is why the timer can be tested without a browser.
+
+## Acknowledgements
+
+Gazpacho is written from scratch. It was designed by studying the behaviour of earlier
+open-source Pomodoro extensions, without copying their code:
+
+- [schmich/marinara](https://github.com/schmich/marinara) (MIT) — the original Marinara.
+  The feature set, the history storage model and the CSV export shape are informed by it.
+- [Ksenofanex/enhanced-marinara](https://github.com/Ksenofanex/enhanced-marinara)
+  (BSD-3-Clause) — the most complete MV3 successor. Its alarm/reconcile design and its
+  bug-fix notes were the reference for the timing core, the badge rules, and the
+  pause/resume behaviour.
+- [samueljun/tomato-clock](https://github.com/samueljun/tomato-clock) (GPL-3.0) — read only
+  for its permission surface and alarm strategy. No code was copied; nothing GPL-derived
+  is included here.
+
+No audio files, fonts, or third-party runtime libraries are bundled.
+
+## Trademark
+
+Pomodoro® is a registered trademark of Francesco Cirillo. Gazpacho is not affiliated with,
+endorsed by, or sponsored by Francesco Cirillo.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

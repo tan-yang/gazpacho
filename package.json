@@ -1,0 +1,27 @@
+{
+  "name": "gazpacho",
+  "version": "1.0.0",
+  "description": "Gazpacho — a free, no-account, minimal-permission Pomodoro timer for Chrome.",
+  "private": true,
+  "license": "MIT",
+  "author": "tan-yang",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:dev": "GZ_DEV_SECONDS=1 node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "check": "node scripts/check-package.mjs",
+    "zip": "node scripts/zip.mjs",
+    "verify": "npm run typecheck && npm test && npm run build && npm run check"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.31",
+    "@types/node": "^24.10.3",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.16"
+  }
+}

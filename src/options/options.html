@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gazpacho — Settings &amp; History</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-head">
+        <h1>Gazpacho</h1>
+        <p class="tagline">A cold tomato soup. Same tomato, served cold.</p>
+      </header>
+
+      <section id="warning" class="banner" hidden></section>
+
+      <main class="grid">
+        <section class="card" aria-labelledby="settings-title">
+          <h2 id="settings-title">Intervals</h2>
+
+          <div class="field">
+            <label for="workMinutes">Focus length</label>
+            <div class="input-row">
+              <input id="workMinutes" type="number" min="1" max="1440" step="1" inputmode="numeric" />
+              <span class="unit">min</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="shortBreakMinutes">Short break</label>
+            <div class="input-row">
+              <input id="shortBreakMinutes" type="number" min="1" max="1440" step="1" inputmode="numeric" />
+              <span class="unit">min</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="longBreakMinutes">Long break</label>
+            <div class="input-row">
+              <input id="longBreakMinutes" type="number" min="1" max="1440" step="1" inputmode="numeric" />
+              <span class="unit">min</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="longBreakInterval">Long break every</label>
+            <div class="input-row">
+              <input id="longBreakInterval" type="number" min="1" max="24" step="1" inputmode="numeric" />
+              <span class="unit">sessions</span>
+            </div>
+          </div>
+
+          <p class="hint">Focus, short break and long break can each be 1–1440 minutes. Long-break interval: 1–24 sessions.</p>
+          <p id="save-state" class="save-state" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="card" aria-labelledby="sound-title">
+          <h2 id="sound-title">Sound &amp; alerts</h2>
+
+          <label class="switch">
+            <input id="tickEnabled" type="checkbox" />
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="switch-label">Tick sound while focusing</span>
+          </label>
+
+          <div class="field">
+            <label for="tickVolume">Tick volume</label>
+            <input id="tickVolume" type="range" min="0" max="100" step="5" />
+          </div>
+
+          <div class="field">
+            <label for="chimeId">Chime</label>
+            <div class="select-row">
+              <select id="chimeId"></select>
+              <button id="preview" type="button" class="ghost">Preview</button>
+            </div>
+          </div>
+
+          <label class="switch">
+            <input id="chimeEnabled" type="checkbox" />
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="switch-label">Chime when a phase ends</span>
+          </label>
+
+          <label class="switch">
+            <input id="notificationsEnabled" type="checkbox" />
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="switch-label">Desktop notification when a phase ends</span>
+          </label>
+
+          <label class="switch">
+            <input id="autoStartNext" type="checkbox" />
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="switch-label">Start the next phase automatically</span>
+          </label>
+        </section>
+
+        <section class="card wide" aria-labelledby="history-title">
+          <div class="card-head">
+            <h2 id="history-title">History</h2>
+            <div class="stats">
+              <div class="stat"><span id="stat-today" class="stat-value">0</span><span class="stat-label">today</span></div>
+              <div class="stat"><span id="stat-week" class="stat-value">0</span><span class="stat-label">last 7 days</span></div>
+              <div class="stat"><span id="stat-month" class="stat-value">0</span><span class="stat-label">this month</span></div>
+              <div class="stat"><span id="stat-focus" class="stat-value">0m</span><span class="stat-label">focus this month</span></div>
+            </div>
+          </div>
+
+          <div class="chart-head">
+            <h3>Last 14 days</h3>
+            <span class="muted">Completed focus sessions per day</span>
+          </div>
+          <div id="chart" class="chart" role="img" aria-label="Completed focus sessions per day, last 14 days"></div>
+
+          <div class="export-row">
+            <button id="export-csv" type="button">Export CSV</button>
+            <button id="export-json" type="button">Export JSON</button>
+            <label class="file-button">
+              Import backup
+              <input id="import-file" type="file" accept=".json,.csv,application/json,text/csv" />
+            </label>
+          </div>
+          <p id="history-note" class="hint">
+            History lives only on this device. Export a backup before clearing site data or
+            moving to a new computer. Nothing is ever uploaded.
+          </p>
+          <p id="import-state" class="save-state" role="status" aria-live="polite"></p>
+
+          <details class="danger">
+            <summary>Danger zone</summary>
+            <div class="danger-body">
+              <p class="hint">Deleting history cannot be undone. Export a backup first.</p>
+              <button id="clear-history" type="button" class="danger-button">Delete all history</button>
+            </div>
+          </details>
+        </section>
+
+        <section class="card wide" aria-labelledby="about-title">
+          <h2 id="about-title">About</h2>
+          <p class="hint">
+            Gazpacho is free and open source (MIT). No account, no ads, no tracking, and the
+            history feature will never be sold back to you.
+          </p>
+          <p class="hint">
+            Permissions: <strong>alarms</strong> (ring on time when Chrome suspends the
+            extension), <strong>storage</strong> (your settings and history, on your device),
+            <strong>notifications</strong> (tell you a session ended), <strong>offscreen</strong>
+            (play sounds in Manifest V3). No access to your tabs or browsing history.
+          </p>
+          <p class="hint trademark">
+            Pomodoro® is a registered trademark of Francesco Cirillo. Gazpacho is not
+            affiliated with, endorsed by, or sponsored by Francesco Cirillo.
+          </p>
+          <p class="hint" id="version-line"></p>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

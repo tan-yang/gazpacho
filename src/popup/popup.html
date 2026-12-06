@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gazpacho</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app" data-phase="work" data-status="idle">
+      <header class="topbar">
+        <span class="brand" aria-label="Gazpacho">Gazpacho</span>
+        <button id="open-options" class="icon-button" type="button" title="Settings &amp; history" aria-label="Settings and history">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h9M18 17h1" />
+            <circle cx="16" cy="7" r="2.1" />
+            <circle cx="10" cy="12" r="2.1" />
+            <circle cx="16" cy="17" r="2.1" />
+          </svg>
+        </button>
+      </header>
+
+      <section class="dial-wrap">
+        <svg class="dial" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <circle class="dial-track" cx="60" cy="60" r="52" />
+          <circle id="dial-progress" class="dial-progress" cx="60" cy="60" r="52" />
+        </svg>
+        <div class="dial-center">
+          <div id="countdown" class="countdown" role="timer" aria-live="off">25:00</div>
+          <div id="phase-label" class="phase-label">Focus</div>
+        </div>
+      </section>
+
+      <div class="dots" id="dots" role="img" aria-label="Cycle progress"></div>
+
+      <div class="controls">
+        <button id="reset" class="control" type="button" title="Reset (Alt+Shift+R)" aria-label="Reset">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4.2h4.2" />
+          </svg>
+        </button>
+        <button id="toggle" class="control primary" type="button" title="Start or pause (Alt+Shift+P)">
+          <svg id="icon-play" class="toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M8 5.5v13l10-6.5z" />
+          </svg>
+          <svg id="icon-pause" class="toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M8.5 5.5h3v13h-3zM12.5 5.5h3v13h-3z" />
+          </svg>
+        </button>
+        <button id="skip" class="control" type="button" title="Skip phase (Alt+Shift+S)" aria-label="Skip phase">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M6 5.5v13l8.5-6.5zM17 5.5v13" />
+          </svg>
+        </button>
+      </div>
+
+      <footer class="statusline">
+        <span id="today" class="today">0 tomatoes today</span>
+        <span id="to-long" class="to-long"></span>
+      </footer>
+
+      <p id="warning" class="warning" hidden></p>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
