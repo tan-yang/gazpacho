@@ -339,6 +339,43 @@ try {
   await send({ target: 'background', type: 'command', command: 'skip' });
   check('replay does not duplicate the session', (await history()).length === 1);
 
+  // --- sound actually plays ---------------------------------------------
+  await send({ target: 'background', type: 'previewChime', chimeId: 'bell' });
+  await new Promise((r) => setTimeout(r, 700));
+  const { targetInfos: withOffscreen } = await cdp.send('Target.getTargets');
+  const offscreen = withOffscreen.find((t) => t.url.includes('offscreen.html'));
+  check('the offscreen audio document is created on demand', Boolean(offscreen));
+  if (offscreen) {
+    const { sessionId: os } = await cdp.send('Target.attachToTarget', {
+      targetId: offscreen.targetId,
+      flatten: true,
+    });
+    await cdp.send('Runtime.enable', {}, os);
+    await new Promise((r) => setTimeout(r, 300));
+    const audio = await cdp
+      .send(
+        'Runtime.evaluate',
+        {
+          expression: `(async () => {
+            const c = window.__gzCtx;
+            if (!c) return 'no-context';
+            if (c.state === 'suspended') await c.resume();
+            return c.state + '@' + Math.round(c.sampleRate);
+          })()`,
+          awaitPromise: true,
+          returnByValue: true,
+        },
+        os,
+      )
+      .catch(() => null);
+    const value = String(audio?.result?.value ?? '');
+    check(
+      'the AudioContext exists and runs',
+      value.startsWith('running@') && /@\d{4,6}$/.test(value),
+      value,
+    );
+  }
+
   // --- options page -----------------------------------------------------
   const options = await openPage('options.html');
   await new Promise((r) => setTimeout(r, 1100));

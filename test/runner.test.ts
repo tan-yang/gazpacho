@@ -216,6 +216,25 @@ describe('runner: reconcile after sleep', () => {
 
     expect(rt.state).toBe(before);
   });
+
+  it('reconcile does not rewrite storage when nothing changed', async () => {
+    const { enqueue } = await freshRunner();
+    const rt = makeRuntime({
+      ...createIdleState({ ...DEFAULT_SETTINGS }),
+      status: 'running',
+      endTime: Date.now() + 10 * MIN,
+      startedAt: Date.now(),
+    });
+    fake.log.length = 0;
+
+    await enqueue(rt, { type: 'RECONCILE' });
+    await enqueue(rt, { type: 'RECONCILE' });
+
+    // A write here would fire storage.onChanged once a minute for nothing, and the popup
+    // listens to that event, so it would re-request state in a loop.
+    expect(fake.log.filter((l) => l.startsWith('set:'))).toEqual([]);
+    expect(fake.badge.text).toMatch(/\d+m/);
+  });
 });
 
 describe('runner: storage restart', () => {

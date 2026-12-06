@@ -105,16 +105,20 @@ async function handle(rt: Runtime, event: TimerEvent): Promise<void> {
   const result = reduce(rt.state, event, now, rt.settings);
 
   const changed = result.state !== rt.state;
-  // A true no-op (illegal transition) touches nothing at all: no write, no side effects.
-  if (!changed && !result.session && result.effects.length === 0) {
-    return;
-  }
+  const hasSession = Boolean(result.session);
+  // A true no-op (illegal transition, or a reconcile that found nothing to change) must
+  // touch nothing at all: no write, no side effects.
+  if (!changed && !hasSession && result.effects.length === 0) return;
 
   if (changed) rt.state = result.state;
 
-  // One write covers both the new state and the completed session, keyed by endTime.
-  const persisted = await commit(result.state, result.session, rt.records);
-  if (persisted) rt.records = persisted;
+  // Write only when there is something new to persist. Re-writing on every reconcile would
+  // fire storage.onChanged once a minute for no reason, and the popup listens to that.
+  if (changed || hasSession) {
+    // One write covers both the new state and the completed session, keyed by endTime.
+    const persisted = await commit(result.state, result.session, rt.records);
+    if (persisted) rt.records = persisted;
+  }
 
   for (const effect of result.effects) {
     await runEffect(rt, effect, result.state);

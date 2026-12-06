@@ -105,6 +105,13 @@ for (const f of htmlFiles) {
   const rel = path.relative(dist, f);
   if (/<script[^>]+src=["']https?:/i.test(text)) fail(`remote script in ${rel}`);
   if (/<link[^>]+href=["']https?:/i.test(text)) fail(`remote stylesheet in ${rel}`);
+
+  // Every page except the offscreen host must load a script. A missing <script> tag looks
+  // fine to a browser (blank page, no error) but silently disables the whole page, which is
+  // exactly how the audio host was once broken.
+  const expectedScript = rel.replace(/\.html$/, '.js');
+  const hasScript = new RegExp(`<script[^>]+src=["']${expectedScript.replace('.', '\\.')}`).test(text);
+  if (!hasScript) fail(`${rel} does not load ${expectedScript}`);
 }
 
 // --- report ---------------------------------------------------------------

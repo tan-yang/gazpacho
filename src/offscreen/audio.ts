@@ -27,6 +27,9 @@ function ensureContext(): AudioContext {
     master = ctx.createGain();
     master.gain.value = 1;
     master.connect(ctx.destination);
+    // Exposed for the e2e harness so it can assert the context is actually running
+    // (Chrome may hand back a suspended context under its autoplay policy).
+    (globalThis as { __gzCtx?: AudioContext }).__gzCtx = ctx;
   }
   return ctx;
 }
