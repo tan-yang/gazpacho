@@ -118,12 +118,16 @@ export async function loadAll(): Promise<LoadedData> {
 }
 
 export async function saveSettings(settings: Settings): Promise<void> {
-  // Mirror first so a background read never depends on sync latency.
+  // The payload is ~220 bytes, well under the 8 KB per-item sync limit, but a failure here
+  // must never lose the change: the local mirror is written first and is authoritative
+  // for this device.
   await chrome.storage.local.set({ [SETTINGS_MIRROR_KEY]: settings });
   try {
     await chrome.storage.sync.set({ [SETTINGS_KEY]: settings });
-  } catch {
-    // Quota or offline: the local mirror still keeps this device consistent.
+  } catch (error) {
+    // Sync quota or offline. The local mirror keeps this device correct; the next save
+    // retries. Nothing here should break the timer.
+    console.warn('Gazpacho: settings could not be synced, keeping them local for now.', error);
   }
 }
 

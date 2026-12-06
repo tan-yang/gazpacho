@@ -47,6 +47,7 @@ const stages = [
   { label: 'Browser restart survival', script: 'restart.mjs', args: [dist], port: '9339' },
   { label: 'Backup export / import round trip', script: 'backup.mjs', args: [dist], port: '9344' },
   { label: 'System clock changes', script: 'clock.mjs', args: [dist], port: '9351' },
+  { label: 'Settings editing and clamping', script: 'settings-ui.mjs', args: [dist], port: '9353' },
   { label: 'WCAG AA contrast on both pages', script: 'contrast.mjs', args: [dist], port: '9348' },
 ];
 

@@ -112,10 +112,20 @@ async function save(): Promise<void> {
   validateForm();
   const next = readForm();
   settings = next;
-  // Reflect clamped values back so the user sees what was actually stored.
-  applySettingsToForm(next);
-  await chrome.storage.sync.set({ settings: next });
+
+  // Reflect clamped values back, but never overwrite the field the user is still typing in:
+  // an empty box on the way to "30" would otherwise snap to "1" mid-keystroke.
+  const active = document.activeElement;
+  if (!(active instanceof HTMLInputElement) || !active.type.includes('number')) {
+    applySettingsToForm(next);
+  }
+
   await chrome.storage.local.set({ settingsMirror: next });
+  try {
+    await chrome.storage.sync.set({ settings: next });
+  } catch {
+    // Sync unavailable: the local mirror above already holds the change for this device.
+  }
   await chrome.runtime
     .sendMessage({ target: 'background', type: 'settingsChanged' } satisfies ToBackground)
     .catch(() => null);
@@ -141,12 +151,14 @@ function flash(el: HTMLElement, text: string): void {
 for (const key of ['workMinutes', 'shortBreakMinutes', 'longBreakMinutes', 'longBreakInterval'] as const) {
   fields[key].addEventListener('input', () => {
     validateForm();
-    scheduleSave();
+    // Do not save while the box is empty or out of range: the user is mid-edit, and
+    // persisting a clamped guess would fight their typing.
+    if (Number(fields[key].value) >= 1) scheduleSave();
   });
   fields[key].addEventListener('blur', () => {
-    // Snap the visible value to the clamped truth as soon as the field is left.
+    // On leaving the field, snap the visible value to the clamped truth.
     applySettingsToForm(readForm());
-    scheduleSave();
+    void save();
   });
 }
 
