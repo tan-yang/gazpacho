@@ -147,11 +147,12 @@ export function nextBadgeBoundary(state: TimerState, now: number): number | null
   if (remaining <= 0) return null;
   const minutes = Math.floor(remaining / MINUTE_MS);
   if (minutes < 1) return null; // displays "<1m" until the phase ends
-  // floor(remaining / 60s) drops when remaining passes below minutes*60s. A phase that
-  // starts exactly on a whole minute has that moment 1 ms away; going to the next full
-  // boundary keeps the chain meaningful instead of waking the worker 1 ms after start.
+  // floor(remaining / 60s) drops when remaining passes below minutes*60s. Chrome clamps an
+  // alarm to at least one second, so a phase that starts exactly on a whole minute has its
+  // first boundary fire ~1s late; that is within tolerance and keeps the badge in step
+  // with the popup, which also floors.
   const delta = remaining - minutes * MINUTE_MS + 1;
-  return now + (delta > 0 ? delta : MINUTE_MS);
+  return now + Math.max(1, delta);
 }
 
 function planFor(state: TimerState, now: number): AlarmPlan {
