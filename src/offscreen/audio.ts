@@ -20,6 +20,18 @@ let master: GainNode | null = null;
 let tickTimer: ReturnType<typeof setInterval> | null = null;
 let tickVolume = 0.35;
 let nextTickAt = 0;
+/** Number of tick tones actually scheduled. Lets a test prove ticks are being emitted. */
+let tickCount = 0;
+
+/** Debug surface for the e2e harness: what the audio host believes it is doing. */
+function publishDebug(): void {
+  (globalThis as { __gzAudio?: unknown }).__gzAudio = {
+    ticking: tickTimer !== null,
+    tickCount,
+    contextState: ctx?.state ?? 'none',
+    contextTime: ctx?.currentTime ?? 0,
+  };
+}
 
 function ensureContext(): AudioContext {
   if (!ctx) {
@@ -96,8 +108,11 @@ function startTicking(volume: number, endTime: number): void {
     while (nextTickAt < audioNow + 0.25) {
       playTone(TICK_TONE, tickVolume, nextTickAt);
       nextTickAt += 1;
+      tickCount += 1;
     }
+    publishDebug();
   }, 200);
+  publishDebug();
 }
 
 function stopTicking(): void {
@@ -105,6 +120,7 @@ function stopTicking(): void {
     clearInterval(tickTimer);
     tickTimer = null;
   }
+  publishDebug();
 }
 
 chrome.runtime.onMessage.addListener((message: unknown) => {

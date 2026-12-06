@@ -46,6 +46,7 @@ const stages = [
   { label: 'Extension behaviour (production build)', script: 'extension.mjs', args: [dist], port: '9333' },
   { label: 'Browser restart survival', script: 'restart.mjs', args: [dist], port: '9339' },
   { label: 'Backup export / import round trip', script: 'backup.mjs', args: [dist], port: '9344' },
+  { label: 'System clock changes', script: 'clock.mjs', args: [dist], port: '9351' },
   { label: 'WCAG AA contrast on both pages', script: 'contrast.mjs', args: [dist], port: '9348' },
 ];
 
@@ -61,16 +62,21 @@ for (const stage of stages) {
 }
 
 if (results.every((r) => r.ok)) {
-    console.log(`\n=== ${'Dev-time cycle (1 minute = 1 second)'} ===`);
-    const build = spawn(process.execPath, [path.join(root, 'scripts', 'build.mjs')], {
-      stdio: 'inherit',
-      env: { ...process.env, GZ_DEV_SECONDS: '1', GZ_OUTDIR: devDist },
-    });
-  const buildCode = await new Promise((r) => build.on('exit', r));
+  console.log('\n=== Dev-time cycle (1 minute = 1 second) ===');
+  const devBuild = spawn(process.execPath, [path.join(root, 'scripts', 'build.mjs')], {
+    stdio: 'inherit',
+    env: { ...process.env, GZ_DEV_SECONDS: '1', GZ_OUTDIR: devDist },
+  });
+  const buildCode = await new Promise((r) => devBuild.on('exit', r));
 
   if (buildCode === 0) {
     const code = await run('dev-cycle.mjs', [devDist], { CDP_PORT: '9341' });
     results.push({ label: 'dev cycle', ok: code === 0 });
+
+    // The audio-lifetime check needs a long phase in compressed time, so it reuses the
+    // dev build rather than rebuilding.
+    const audioCode = await run('audio-lifetime.mjs', [devDist], { CDP_PORT: '9352' });
+    results.push({ label: 'audio lifetime', ok: audioCode === 0 });
   } else {
     results.push({ label: 'dev build', ok: false });
   }
