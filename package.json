@@ -15,8 +15,9 @@
     "test:e2e": "node test/e2e/run-all.mjs",
     "typecheck": "tsc --noEmit",
     "check": "node scripts/check-package.mjs",
+    "audit": "node scripts/audit-spec.mjs",
     "zip": "node scripts/zip.mjs",
-    "verify": "npm run typecheck && npm test && npm run build && npm run check"
+    "verify": "npm run typecheck && npm test && npm run build && npm run check && npm run audit"
   },
   "devDependencies": {
     "@types/chrome": "^0.1.31",

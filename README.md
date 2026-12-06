@@ -76,7 +76,8 @@ npm test          # unit + integration tests (vitest)
 npm run typecheck
 npm run build     # -> dist/
 npm run check     # pre-publish guard: permissions, size, no audio, no remote URLs
-npm run verify    # typecheck + tests + build + check
+npm run audit     # maps each spec pitfall to its code and its test
+npm run verify    # typecheck + tests + build + check + audit
 npm run test:e2e  # drives the real extension in Chromium (needs a Chrome binary)
 ```
 
