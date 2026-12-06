@@ -22,8 +22,6 @@ export const SETTINGS_MIRROR_KEY = 'settingsMirror';
 export const HISTORY_PREFIX = 'hist:';
 export const CORRUPT_PREFIX = 'corrupt:';
 
-export const HISTORY_DAYS_RETENTION = 366 * 3;
-
 export interface LoadedData {
   /** Raw stored state, or null when there is none. Validation happens in the runner. */
   state: TimerState | null;
@@ -129,16 +127,6 @@ export async function saveSettings(settings: Settings): Promise<void> {
   }
 }
 
-export async function readSettings(): Promise<Settings> {
-  const [local, sync] = await Promise.all([
-    chrome.storage.local.get(SETTINGS_MIRROR_KEY),
-    chrome.storage.sync.get(SETTINGS_KEY).catch(() => ({}) as Record<string, unknown>),
-  ]);
-  const syncValue = (sync as Record<string, unknown>)[SETTINGS_KEY];
-  const mirrorValue = (local as Record<string, unknown>)[SETTINGS_MIRROR_KEY];
-  return sanitizeSettings(syncValue ?? mirrorValue);
-}
-
 /**
  * Persist the timer state and, when a session was completed, the history entry,
  * in ONE storage write. The session id is the phase end time, so a repeated write
@@ -176,23 +164,4 @@ export async function readHistory(): Promise<SessionRecord[]> {
     records.push(...sanitizeRecords(value));
   }
   return records.sort((a, b) => a.endedAt - b.endedAt);
-}
-
-/** Replace the entire history (import restore). */
-export async function writeHistory(records: readonly SessionRecord[]): Promise<void> {
-  const byDay = new Map<string, SessionRecord[]>();
-  for (const r of records) {
-    const list = byDay.get(r.day);
-    if (list) list.push(r);
-    else byDay.set(r.day, [r]);
-  }
-  const payload: Record<string, unknown> = {};
-  for (const [day, list] of byDay) payload[historyKey(day)] = list;
-  // Drop days that are no longer present so a restore is exact.
-  const existing = await chrome.storage.local.get(null);
-  const stale = Object.keys(existing).filter(
-    (k) => k.startsWith(HISTORY_PREFIX) && !(k in payload),
-  );
-  if (stale.length > 0) await chrome.storage.local.remove(stale);
-  await chrome.storage.local.set(payload);
 }

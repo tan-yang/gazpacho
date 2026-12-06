@@ -407,9 +407,11 @@ export function reduce(state: TimerState, event: TimerEvent, now: number, settin
     }
 
     case 'SETTINGS_CHANGED': {
+      const nextDuration = phaseDurationMs(settings, state.phase);
+      // Only the idle display length depends on settings; a running phase keeps its snapshot.
       const next: TimerState =
-        state.status === 'idle'
-          ? { ...state, durationMs: phaseDurationMs(settings, state.phase) }
+        state.status === 'idle' && nextDuration !== state.durationMs
+          ? { ...state, durationMs: nextDuration }
           : state;
       const effects: Effect[] = [];
       if (next !== state) effects.push({ type: 'persist' });

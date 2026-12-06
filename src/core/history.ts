@@ -101,6 +101,27 @@ export function groupByDay(records: readonly SessionRecord[]): Map<string, Sessi
   return map;
 }
 
+/** Shape a record list into the per-day storage payload, e.g. `{ 'hist:2026-12-06': [...] }`. */
+export function toStoragePayload(
+  records: readonly SessionRecord[],
+  prefix = 'hist:',
+): Record<string, SessionRecord[]> {
+  const payload: Record<string, SessionRecord[]> = {};
+  for (const [day, list] of groupByDay(records)) {
+    payload[`${prefix}${day}`] = list;
+  }
+  return payload;
+}
+
+/** Storage keys under `prefix` that are no longer represented in a payload. */
+export function staleHistoryKeys(
+  allKeys: readonly string[],
+  payload: Record<string, unknown>,
+  prefix = 'hist:',
+): string[] {
+  return allKeys.filter((k) => k.startsWith(prefix) && !(k in payload));
+}
+
 /** Day keys for the last `days` local days, oldest first, ending on `now`'s day. */
 export function recentDayKeys(days: number, now: number): string[] {
   const out: string[] = [];

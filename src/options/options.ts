@@ -5,7 +5,15 @@
  * re-renders the badge. History is only ever read/written here for export/import.
  */
 
-import { CHIME_IDS, MAX_LONG_BREAK_INTERVAL, MAX_PHASE_MINUTES, MIN_PHASE_MINUTES, sanitizeSettings, type ChimeId, type Settings } from '../core/settings.js';
+import {
+  CHIME_IDS,
+  MAX_LONG_BREAK_INTERVAL,
+  MAX_PHASE_MINUTES,
+  MIN_PHASE_MINUTES,
+  sanitizeSettings,
+  type ChimeId,
+  type Settings,
+} from '../core/settings.js';
 import { CHIME_LABELS } from '../core/sound-spec.js';
 import {
   csvToRecords,
@@ -17,7 +25,9 @@ import {
   recentDayKeys,
   recordsToCsv,
   recordsToJson,
+  staleHistoryKeys,
   todaySummary,
+  toStoragePayload,
   type SessionRecord,
 } from '../core/history.js';
 import type { StateSnapshot, ToBackground } from '../shared/messages.js';
@@ -259,35 +269,49 @@ $('#import-file').addEventListener('change', () => {
     const input = $('#import-file') as HTMLInputElement;
     const file = input.files?.[0];
     if (!file) return;
-    const text = await file.text();
-    const parsed = file.name.toLowerCase().endsWith('.csv') ? csvToRecords(text) : jsonToRecords(text);
-    if (parsed.records.length === 0) {
-      importState.textContent = 'That file did not contain any readable sessions. Nothing was changed.';
+    try {
+      // A backup is tiny (a few hundred bytes per session). Anything huge is either the
+      // wrong file or hostile; refuse rather than hang the page.
+      const MAX_IMPORT_BYTES = 8 * 1024 * 1024;
+      if (file.size > MAX_IMPORT_BYTES) {
+        importState.textContent = `That file is ${(file.size / 1024 / 1024).toFixed(1)} MB, which is far too large to be a Gazpacho backup. Nothing was changed.`;
+        input.value = '';
+        return;
+      }
+      const text = await file.text();
+      const parsed = file.name.toLowerCase().endsWith('.csv')
+        ? csvToRecords(text)
+        : jsonToRecords(text);
+      if (parsed.records.length === 0) {
+        importState.textContent =
+          'That file did not contain any readable sessions. Nothing was changed.';
+        input.value = '';
+        return;
+      }
+      const existing = await readAllRecords();
+      const { records, added } = mergeHistories(existing, parsed.records);
+      if (added > 0) await writeHistoryRecords(records);
+      await refreshHistory();
+      const skipped = parsed.skipped > 0 ? `, ${parsed.skipped} unreadable rows skipped` : '';
+      importState.textContent =
+        added === 0
+          ? `Those ${parsed.records.length} sessions are already in your history. Nothing to add.`
+          : `Imported ${added} new session${added === 1 ? '' : 's'}${skipped}.`;
       input.value = '';
-      return;
+    } catch (error) {
+      importState.textContent = `Could not read that file: ${
+        error instanceof Error ? error.message : 'unknown error'
+      }. Nothing was changed.`;
+      input.value = '';
     }
-    const existing = await readAllRecords();
-    const { records, added } = mergeHistories(existing, parsed.records);
-    await writeHistoryRecords(records);
-    await refreshHistory();
-    const skipped = parsed.skipped > 0 ? `, ${parsed.skipped} unreadable rows skipped` : '';
-    importState.textContent = `Imported ${added} new session${added === 1 ? '' : 's'}${skipped}.`;
-    input.value = '';
   })();
 });
 
 async function writeHistoryRecords(records: SessionRecord[]): Promise<void> {
-  const byDay = new Map<string, SessionRecord[]>();
-  for (const r of records) {
-    const list = byDay.get(r.day);
-    if (list) list.push(r);
-    else byDay.set(r.day, [r]);
-  }
-  const payload: Record<string, unknown> = {};
-  for (const [day, list] of byDay) payload[`hist:${day}`] = list;
+  const payload = toStoragePayload(records);
 
   const all = await chrome.storage.local.get(null);
-  const stale = Object.keys(all).filter((k) => k.startsWith('hist:') && !(k in payload));
+  const stale = staleHistoryKeys(Object.keys(all), payload);
   if (stale.length > 0) await chrome.storage.local.remove(stale);
   await chrome.storage.local.set(payload);
 }
