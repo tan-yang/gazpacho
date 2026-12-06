@@ -77,12 +77,17 @@ npm run typecheck
 npm run build     # -> dist/
 npm run check     # pre-publish guard: permissions, size, no audio, no remote URLs
 npm run verify    # typecheck + tests + build + check
+npm run test:e2e  # drives the real extension in Chromium (needs a Chrome binary)
 ```
 
 Load `dist/` from `chrome://extensions` with Developer mode and "Load unpacked".
 
 `npm run build:dev` compiles a build where one "minute" is one real second, so a full
 25/5/15 cycle is testable by hand in under a minute. The package check refuses dev builds.
+
+`npm run test:e2e` covers what unit tests cannot: a full phase settled by a real
+`chrome.alarms` wake-up, the offscreen audio document, auto-advance, and survival across a
+hard browser restart. Set `CHROME_BIN` if Chromium is not at `/usr/bin/chromium-browser`.
 
 ### Layout
 

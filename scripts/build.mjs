@@ -78,7 +78,7 @@ async function run() {
     return;
   }
   await build(options);
-  console.log(`built ${dev ? '(dev: 1 unit = 1 second)' : ''} -> dist/`);
+  console.log(`built ${dev ? '(dev: 1 unit = 1 second) ' : ''}-> ${path.relative(root, dist) || '.'}`);
 }
 
 run().catch((err) => {

@@ -12,6 +12,7 @@
     "watch": "node scripts/build.mjs --watch",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "node test/e2e/run-all.mjs",
     "typecheck": "tsc --noEmit",
     "check": "node scripts/check-package.mjs",
     "zip": "node scripts/zip.mjs",
