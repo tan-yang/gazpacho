@@ -58,7 +58,25 @@ function renderFrame(): void {
   dialProgress.style.strokeDashoffset = String(offset);
   dialProgress.style.stroke = state.status === 'paused' ? BADGE_COLORS.paused : BADGE_COLORS[state.phase];
 
-  toggleBtn.setAttribute('aria-label', state.status === 'running' ? 'Pause' : 'Start');
+  // The label must say what the button will do next, which differs for paused and idle.
+  const toggleLabels: Record<TimerState['status'], string> = {
+    running: 'Pause',
+    paused: 'Resume',
+    idle: 'Start',
+  };
+  const toggleLabel = toggleLabels[state.status];
+  toggleBtn.setAttribute('aria-label', toggleLabel);
+  toggleBtn.title =
+    state.status === 'running'
+      ? 'Pause (Alt+Shift+P)'
+      : state.status === 'paused'
+        ? 'Resume (Alt+Shift+P)'
+        : 'Start (Alt+Shift+P)';
+
+  // Reset is pointless before a phase has begun; hide it instead of offering a no-op.
+  resetBtn.disabled = state.status === 'idle';
+  resetBtn.classList.toggle('inactive', state.status === 'idle');
+  skipBtn.disabled = false;
   todayEl.textContent = `${snapshot.todaySessions} ${
     snapshot.todaySessions === 1 ? 'tomato' : 'tomatoes'
   } today`;
