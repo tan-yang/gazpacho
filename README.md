@@ -11,6 +11,8 @@ statistics are free, forever.
   each adjustable from 1 to 1440 minutes, and you choose how many focus sessions come
   before a long break (1–24). Nothing here is behind a paywall.
 - **Countdown in the toolbar badge**, so you can see where you are without opening anything.
+  It shows minutes while there is a minute left, then counts seconds in the final minute,
+  and always fits the four-character badge.
 - **Timestamps, not ticks.** The timer stores an end time and computes the remainder from
   the wall clock. Suspending the browser, closing the popup, or sleeping the laptop does
   not make it drift.
@@ -26,6 +28,9 @@ statistics are free, forever.
 - **Optional auto-start** of the next phase (off by default).
 - **Settings sync** through `chrome.storage.sync` on your own Google account. History stays
   local and is never synced.
+- **Ten languages**, picked from a menu in the options page rather than forced to follow
+  your browser: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil),
+  Français, Deutsch, Русский. The choice syncs with your settings.
 
 ## Permissions, and why each one exists
 
@@ -90,16 +95,26 @@ Load `dist/` from `chrome://extensions` with Developer mode and "Load unpacked".
 `chrome.alarms` wake-up, the offscreen audio document, auto-advance, and survival across a
 hard browser restart. Set `CHROME_BIN` if Chromium is not at `/usr/bin/chromium-browser`.
 
+### Adding a language
+
+1. Copy `src/core/locales/en.ts` to the new code (e.g. `it.ts`) and translate every value.
+   Keep the `{n}` / `{done}` placeholders intact.
+2. Register it in `src/core/i18n.ts` (`Lang`, `LANGS`, `LANG_NAMES`, `LANG_TAGS`) and in
+   `src/core/locale-table.ts`.
+3. `npm test` fails if any key is missing, empty, or has different placeholders than
+   English — that is deliberate, so a half-translated language cannot ship.
+
 ### Layout
 
 ```
 src/core/       pure logic (settings, cycle, state machine, badge, history, sound spec)
+src/core/locales/ one file per language; every key must exist in every language
 src/background/ service worker: storage, alarms, runner, offscreen lifecycle
 src/offscreen/  WebAudio host (tick + chimes)
 src/popup/      single-screen popup
-src/options/    intervals, sound, history, export/import
+src/options/    intervals, sound, history, export/import, language
 test/           vitest suites, including a fake chrome and runner integration tests
-scripts/        build, package guard, zip
+scripts/        build, package guard, spec audit, zip
 ```
 
 Everything that decides *what happens* lives in `src/core` and is a pure function of

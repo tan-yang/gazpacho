@@ -2,11 +2,16 @@
  * Popup: a single screen. It never holds its own copy of the timer — every frame is
  * computed from `endTime`/`remainingMs` plus the live clock, so reopening the popup
  * can never show a frozen number.
+ *
+ * Copy comes from the shared locale table, so the popup shows the same language the user
+ * picked in the options page.
  */
 
 import { formatRemaining, remainingMs, type TimerState } from '../core/timer.js';
 import type { Settings } from '../core/settings.js';
 import { BADGE_COLORS } from '../core/badge-format.js';
+import { LANG_TAGS, type Messages } from '../core/i18n.js';
+import { format, messagesFor } from '../core/locale-table.js';
 import type { StateSnapshot, ToBackground } from '../shared/messages.js';
 
 const app = document.querySelector<HTMLElement>('.app') as HTMLElement;
@@ -27,19 +32,41 @@ const DIAL_CIRCUMFERENCE = 2 * Math.PI * 52;
 let snapshot: StateSnapshot | null = null;
 let raf = 0;
 
-const PHASE_LABELS: Record<TimerState['phase'], string> = {
-  work: 'Focus',
-  short: 'Short break',
-  long: 'Long break',
-};
+function t(): Messages {
+  return messagesFor(snapshot?.settings.lang ?? 'en');
+}
+
+function phaseLabelFor(m: Messages, phase: TimerState['phase']): string {
+  switch (phase) {
+    case 'work':
+      return m.phaseFocus;
+    case 'short':
+      return m.phaseShortBreak;
+    case 'long':
+      return m.phaseLongBreak;
+  }
+}
 
 function send(message: ToBackground): Promise<StateSnapshot | null> {
   return chrome.runtime.sendMessage(message).catch(() => null);
 }
 
+/** Static chrome (button labels, tooltips) that depends on the language. */
+function applyStaticText(settings: Settings): void {
+  const m = messagesFor(settings.lang);
+  document.documentElement.lang = LANG_TAGS[settings.lang];
+  optionsBtn.setAttribute('aria-label', m.settingsHistory);
+  optionsBtn.title = m.settingsHistory;
+  resetBtn.setAttribute('aria-label', m.resetAction);
+  resetBtn.title = `${m.resetAction} (Alt+Shift+R)`;
+  skipBtn.setAttribute('aria-label', m.skipAction);
+  skipBtn.title = `${m.skipAction} (Alt+Shift+S)`;
+}
+
 function renderFrame(): void {
   if (!snapshot) return;
   const { state, settings } = snapshot;
+  const m = messagesFor(settings.lang);
   // Everything is derived from the live clock, never from a stored countdown value.
   const now = Date.now();
 
@@ -49,7 +76,7 @@ function renderFrame(): void {
   app.dataset.status = state.status;
   app.dataset.phase = state.phase;
 
-  const label = state.status === 'paused' ? 'Paused' : PHASE_LABELS[state.phase];
+  const label = state.status === 'paused' ? m.paused : phaseLabelFor(m, state.phase);
   if (phaseLabel.textContent !== label) phaseLabel.textContent = label;
 
   const remaining = remainingMs(state, now);
@@ -60,38 +87,30 @@ function renderFrame(): void {
 
   // The label must say what the button will do next, which differs for paused and idle.
   const toggleLabels: Record<TimerState['status'], string> = {
-    running: 'Pause',
-    paused: 'Resume',
-    idle: 'Start',
+    running: m.pause,
+    paused: m.resume,
+    idle: m.start,
   };
-  const toggleLabel = toggleLabels[state.status];
-  toggleBtn.setAttribute('aria-label', toggleLabel);
-  toggleBtn.title =
-    state.status === 'running'
-      ? 'Pause (Alt+Shift+P)'
-      : state.status === 'paused'
-        ? 'Resume (Alt+Shift+P)'
-        : 'Start (Alt+Shift+P)';
+  const toggleLabelText = toggleLabels[state.status];
+  toggleBtn.setAttribute('aria-label', toggleLabelText);
+  toggleBtn.title = `${toggleLabelText} (Alt+Shift+P)`;
 
-  // Reset is pointless before a phase has begun; hide it instead of offering a no-op.
+  // Reset is pointless before a phase has begun; disable it instead of offering a no-op.
   resetBtn.disabled = state.status === 'idle';
   resetBtn.classList.toggle('inactive', state.status === 'idle');
   skipBtn.disabled = false;
-  todayEl.textContent = `${snapshot.todaySessions} ${
-    snapshot.todaySessions === 1 ? 'tomato' : 'tomatoes'
-  } today`;
+
+  todayEl.textContent = format(m.tomatoesToday, { n: snapshot.todaySessions });
 
   const interval = settings.longBreakInterval;
   const left = Math.max(0, interval - (state.doneInCycle % interval));
   toLongEl.textContent =
-    state.phase === 'long'
-      ? 'Long break'
-      : `${left} to long break`;
+    state.phase === 'long' ? m.longBreakNow : format(m.toLongBreak, { n: left });
 
-  renderDots(state, settings);
+  renderDots(state, settings, m);
 }
 
-function renderDots(state: TimerState, settings: Settings): void {
+function renderDots(state: TimerState, settings: Settings, m: Messages): void {
   const count = settings.longBreakInterval;
   const done = state.doneInCycle % count;
   if (dots.childElementCount !== count) {
@@ -111,10 +130,7 @@ function renderDots(state: TimerState, settings: Settings): void {
     // Mark the session in progress, not merely the next empty slot.
     dot.classList.toggle('current', i === filled && state.phase === 'work' && state.status === 'running');
   });
-  dots.setAttribute(
-    'aria-label',
-    `${done} of ${count} focus sessions done in this cycle`,
-  );
+  dots.setAttribute('aria-label', format(m.cycleProgress, { done, total: count }));
 }
 
 function tick(): void {
@@ -134,6 +150,7 @@ async function refresh(): Promise<void> {
   const fresh = await send({ target: 'background', type: 'getState' });
   if (!fresh) return;
   snapshot = fresh;
+  applyStaticText(fresh.settings);
   renderWarning();
   renderFrame();
   startLoop();
@@ -164,7 +181,7 @@ optionsBtn.addEventListener('click', () => {
   window.close();
 });
 
-// Keep a popup that stays open in sync when the timer or history changes elsewhere.
+// Keep a popup that stays open in sync when the timer, history, or language changes.
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
   if ('timer' in changes || Object.keys(changes).some((k) => k.startsWith('hist:'))) {

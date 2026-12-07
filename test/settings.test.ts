@@ -69,6 +69,44 @@ describe('sanitizeSettings', () => {
     expect(DEFAULT_SETTINGS.notificationsEnabled).toBe(true);
   });
 
+  it('defaults the language to the browser, not a hard-coded English', () => {
+    // Storage with no language means "first run": follow the UI language. `chrome` is not a
+    // global in the unit-test environment, so install a stub for the duration of the check.
+    const g = globalThis as unknown as { chrome?: unknown };
+    const previous = g.chrome;
+    const stub = (ui: string) => {
+      g.chrome = { i18n: { getUILanguage: () => ui } };
+    };
+
+    try {
+      stub('zh-CN');
+      expect(sanitizeSettings({}).lang).toBe('zh_CN');
+      stub('de-DE');
+      expect(sanitizeSettings({}).lang).toBe('de');
+      stub('pt-PT');
+      expect(sanitizeSettings({}).lang).toBe('pt_BR');
+      stub('th-TH');
+      expect(sanitizeSettings({}).lang).toBe('en');
+    } finally {
+      g.chrome = previous;
+    }
+  });
+
+  it('keeps a stored language and rejects an unknown one', () => {
+    expect(sanitizeSettings({ lang: 'ja' }).lang).toBe('ja');
+    expect(sanitizeSettings({ lang: 'pt_BR' }).lang).toBe('pt_BR');
+
+    const g = globalThis as unknown as { chrome?: unknown };
+    const previous = g.chrome;
+    g.chrome = { i18n: { getUILanguage: () => 'fr-FR' } };
+    try {
+      // An unknown code must fall back to the browser language, not to English.
+      expect(sanitizeSettings({ lang: 'klingon' }).lang).toBe('fr');
+    } finally {
+      g.chrome = previous;
+    }
+  });
+
   it('computes phase durations in ms', () => {
     expect(phaseDurationMs(DEFAULT_SETTINGS, 'work')).toBe(25 * 60_000);
     expect(phaseDurationMs(DEFAULT_SETTINGS, 'short')).toBe(5 * 60_000);

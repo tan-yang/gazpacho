@@ -48,6 +48,8 @@ const stages = [
   { label: 'Backup export / import round trip', script: 'backup.mjs', args: [dist], port: '9344' },
   { label: 'System clock changes', script: 'clock.mjs', args: [dist], port: '9351' },
   { label: 'Settings editing and clamping', script: 'settings-ui.mjs', args: [dist], port: '9353' },
+  { label: 'Preview button and tick audio', script: 'audio.mjs', args: [dist], port: '9354' },
+  { label: 'Ten-language UI', script: 'i18n.mjs', args: [dist], port: '9362' },
   { label: 'WCAG AA contrast on both pages', script: 'contrast.mjs', args: [dist], port: '9348' },
 ];
 

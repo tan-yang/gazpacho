@@ -11,6 +11,7 @@ import type { Effect, SessionRecord, TimerEvent, TimerState } from '../core/time
 import type { Settings } from '../core/settings.js';
 import { badgeColor, badgeText } from '../core/badge-format.js';
 import { todaySummary } from '../core/history.js';
+import { messagesFor } from '../core/locale-table.js';
 import type { ToOffscreen } from '../shared/messages.js';
 import { applyAlarmPlan } from './alarms.js';
 import { sendToOffscreen } from './offscreen.js';
@@ -171,9 +172,12 @@ async function runEffect(rt: Runtime, effect: Effect, state: TimerState): Promis
       } satisfies ToOffscreen);
       return;
 
-    case 'notify':
-      await showNotification(effect.title, effect.message);
+    case 'notify': {
+      // Localize at display time, using the language active right now.
+      const m = messagesFor(rt.settings.lang);
+      await showNotification(m[effect.titleKey], m[effect.bodyKey]);
       return;
+    }
   }
 }
 

@@ -3,6 +3,9 @@
  *
  * Settings are written through the background so a single code path validates and
  * re-renders the badge. History is only ever read/written here for export/import.
+ *
+ * All copy goes through the locale table: the page re-renders when the language changes,
+ * including the strings that JS builds (toasts, bar titles, the version line).
  */
 
 import {
@@ -15,6 +18,9 @@ import {
   type Settings,
 } from '../core/settings.js';
 import { CHIME_LABELS } from '../core/sound-spec.js';
+import { LANG_NAMES, LANGS, LANG_TAGS, type Lang } from '../core/i18n.js';
+import { format, messagesFor } from '../core/locale-table.js';
+import type { Messages } from '../core/i18n.js';
 import {
   csvToRecords,
   dailyBuckets,
@@ -45,6 +51,7 @@ const fields = {
   chimeEnabled: $<HTMLInputElement>('#chimeEnabled'),
   notificationsEnabled: $<HTMLInputElement>('#notificationsEnabled'),
   autoStartNext: $<HTMLInputElement>('#autoStartNext'),
+  lang: $<HTMLSelectElement>('#lang'),
 };
 
 const saveState = $('#save-state');
@@ -54,12 +61,51 @@ const chart = $('#chart');
 
 let settings: Settings = sanitizeSettings(undefined);
 let saveTimer: number | null = null;
+let lastRecords: SessionRecord[] = [];
+
+/** Current strings for the active language. */
+function t(): Messages {
+  return messagesFor(settings.lang);
+}
+
+/** Replace every static string on the page from the active dictionary. */
+function applyStaticText(): void {
+  const m = t();
+  document.documentElement.lang = LANG_TAGS[settings.lang];
+  document.title = m.optionsTitle;
+
+  for (const el of document.querySelectorAll<HTMLElement>('[data-i18n]')) {
+    const key = el.dataset.i18n as keyof Messages | undefined;
+    if (!key) continue;
+    el.textContent = m[key];
+  }
+
+  // aria-labels that are not plain text nodes.
+  chart.setAttribute('aria-label', `${m.last14Days}: ${m.sessionsPerDay}`);
+
+  $('#version-line').textContent = format(m.versionLine, {
+    v: chrome.runtime.getManifest().version,
+  });
+}
+
+function fillLanguageOptions(): void {
+  fields.lang.replaceChildren();
+  for (const lang of LANGS) {
+    const option = document.createElement('option');
+    option.value = lang;
+    option.textContent = LANG_NAMES[lang];
+    // Native name plus the English name helps when the UI is in a third language.
+    option.title = LANG_TAGS[lang];
+    fields.lang.append(option);
+  }
+}
 
 function fillChimeOptions(): void {
   fields.chimeId.replaceChildren();
   for (const id of CHIME_IDS) {
     const option = document.createElement('option');
     option.value = id;
+    // Chime names are onomatopoeic; translate the container label, keep the names.
     option.textContent = CHIME_LABELS[id];
     fields.chimeId.append(option);
   }
@@ -76,6 +122,7 @@ function applySettingsToForm(s: Settings): void {
   fields.chimeEnabled.checked = s.chimeEnabled;
   fields.notificationsEnabled.checked = s.notificationsEnabled;
   fields.autoStartNext.checked = s.autoStartNext;
+  fields.lang.value = s.lang;
 }
 
 function readForm(): Settings {
@@ -90,6 +137,8 @@ function readForm(): Settings {
     chimeEnabled: fields.chimeEnabled.checked,
     notificationsEnabled: fields.notificationsEnabled.checked,
     autoStartNext: fields.autoStartNext.checked,
+    // Preserve the language unless the form itself changed it.
+    lang: fields.lang.value as Lang,
   });
 }
 
@@ -111,6 +160,7 @@ function validateForm(): boolean {
 async function save(): Promise<void> {
   validateForm();
   const next = readForm();
+  const langChanged = next.lang !== settings.lang;
   settings = next;
 
   // Reflect clamped values back, but never overwrite the field the user is still typing in:
@@ -118,6 +168,11 @@ async function save(): Promise<void> {
   const active = document.activeElement;
   if (!(active instanceof HTMLInputElement) || !active.type.includes('number')) {
     applySettingsToForm(next);
+  }
+
+  if (langChanged) {
+    applyStaticText();
+    refreshHistory(lastRecords);
   }
 
   await chrome.storage.local.set({ settingsMirror: next });
@@ -129,7 +184,7 @@ async function save(): Promise<void> {
   await chrome.runtime
     .sendMessage({ target: 'background', type: 'settingsChanged' } satisfies ToBackground)
     .catch(() => null);
-  flash(saveState, 'Saved');
+  flash(saveState, t().saved);
 }
 
 function scheduleSave(): void {
@@ -169,9 +224,22 @@ fields.chimeId.addEventListener('change', () => {
   scheduleSave();
   void previewChime();
 });
+// The Preview button next to the chime picker. Without this binding the button renders
+// but does nothing (the dropdown change above is the only other caller).
+$('#preview').addEventListener('click', () => {
+  void previewChime();
+});
 fields.chimeEnabled.addEventListener('change', scheduleSave);
 fields.notificationsEnabled.addEventListener('change', scheduleSave);
 fields.autoStartNext.addEventListener('change', scheduleSave);
+fields.lang.addEventListener('change', () => {
+  // Language is a structural change, not a debounced text edit: apply it immediately so
+  // the page visibly switches without waiting for the save timer.
+  settings = readForm();
+  applyStaticText();
+  refreshHistory(lastRecords);
+  scheduleSave();
+});
 
 async function previewChime(): Promise<void> {
   await chrome.runtime
@@ -198,6 +266,7 @@ async function readAllRecords(): Promise<SessionRecord[]> {
 }
 
 function renderStats(records: SessionRecord[]): void {
+  const m = t();
   const now = Date.now();
   const today = todaySummary(records, now);
   const month = monthSummary(records, now);
@@ -216,7 +285,7 @@ function renderStats(records: SessionRecord[]): void {
   for (const bucket of buckets) {
     const slot = document.createElement('div');
     slot.className = 'bar-slot';
-    slot.title = `${bucket.day}: ${bucket.sessions} session${bucket.sessions === 1 ? '' : 's'}`;
+    slot.title = `${bucket.day}: ${bucket.sessions}`;
 
     const value = document.createElement('span');
     value.className = 'bar-value';
@@ -228,16 +297,22 @@ function renderStats(records: SessionRecord[]): void {
 
     const label = document.createElement('span');
     label.className = 'bar-day';
-    label.textContent = bucket.day.slice(5).replace('-', '/');
+    // Show the day and month; the order follows the active locale.
+    const [y, mo, d] = bucket.day.split('-').map(Number);
+    label.textContent = new Intl.DateTimeFormat(LANG_TAGS[settings.lang], {
+      month: 'numeric',
+      day: 'numeric',
+    }).format(new Date(y as number, (mo as number) - 1, d as number));
 
     slot.append(value, bar, label);
     chart.append(slot);
   }
+  chart.setAttribute('aria-label', `${m.last14Days}: ${m.sessionsPerDay}`);
 }
 
-async function refreshHistory(): Promise<void> {
-  const records = await readAllRecords();
-  renderStats(records);
+async function refreshHistory(records?: SessionRecord[]): Promise<void> {
+  lastRecords = records ?? (await readAllRecords());
+  renderStats(lastRecords);
 }
 
 // ---------------------------------------------------------------------------
@@ -264,7 +339,7 @@ $('#export-csv').addEventListener('click', () => {
   void (async () => {
     const records = await readAllRecords();
     download(`gazpacho-history-${stamp()}.csv`, 'text/csv', recordsToCsv(records));
-    flash(importState, `Exported ${records.length} sessions as CSV`);
+    flash(importState, format(t().exportedCsv, { n: records.length }));
   })();
 });
 
@@ -272,12 +347,13 @@ $('#export-json').addEventListener('click', () => {
   void (async () => {
     const records = await readAllRecords();
     download(`gazpacho-history-${stamp()}.json`, 'application/json', recordsToJson(records, Date.now()));
-    flash(importState, `Exported ${records.length} sessions as JSON`);
+    flash(importState, format(t().exportedJson, { n: records.length }));
   })();
 });
 
 $('#import-file').addEventListener('change', () => {
   void (async () => {
+    const m = t();
     const input = $('#import-file') as HTMLInputElement;
     const file = input.files?.[0];
     if (!file) return;
@@ -286,7 +362,9 @@ $('#import-file').addEventListener('change', () => {
       // wrong file or hostile; refuse rather than hang the page.
       const MAX_IMPORT_BYTES = 8 * 1024 * 1024;
       if (file.size > MAX_IMPORT_BYTES) {
-        importState.textContent = `That file is ${(file.size / 1024 / 1024).toFixed(1)} MB, which is far too large to be a Gazpacho backup. Nothing was changed.`;
+        importState.textContent = format(m.tooLargeFile, {
+          mb: (file.size / 1024 / 1024).toFixed(1),
+        });
         input.value = '';
         return;
       }
@@ -295,8 +373,7 @@ $('#import-file').addEventListener('change', () => {
         ? csvToRecords(text)
         : jsonToRecords(text);
       if (parsed.records.length === 0) {
-        importState.textContent =
-          'That file did not contain any readable sessions. Nothing was changed.';
+        importState.textContent = m.unreadableFile;
         input.value = '';
         return;
       }
@@ -304,16 +381,14 @@ $('#import-file').addEventListener('change', () => {
       const { records, added } = mergeHistories(existing, parsed.records);
       if (added > 0) await writeHistoryRecords(records);
       await refreshHistory();
-      const skipped = parsed.skipped > 0 ? `, ${parsed.skipped} unreadable rows skipped` : '';
+      const skipped = parsed.skipped > 0 ? `, ${parsed.skipped}` : '';
       importState.textContent =
         added === 0
-          ? `Those ${parsed.records.length} sessions are already in your history. Nothing to add.`
-          : `Imported ${added} new session${added === 1 ? '' : 's'}${skipped}.`;
+          ? format(m.importedNone, { n: parsed.records.length })
+          : format(m.importedNew, { n: added, skipped });
       input.value = '';
     } catch (error) {
-      importState.textContent = `Could not read that file: ${
-        error instanceof Error ? error.message : 'unknown error'
-      }. Nothing was changed.`;
+      importState.textContent = String(error instanceof Error ? error.message : error);
       input.value = '';
     }
   })();
@@ -330,15 +405,13 @@ async function writeHistoryRecords(records: SessionRecord[]): Promise<void> {
 
 $('#clear-history').addEventListener('click', () => {
   void (async () => {
-    const ok = window.confirm(
-      'Delete all Gazpacho history on this device? This cannot be undone. Export a backup first if you might want it later.',
-    );
+    const ok = window.confirm(t().confirmDelete);
     if (!ok) return;
     const all = await chrome.storage.local.get(null);
     const keys = Object.keys(all).filter((k) => k.startsWith('hist:'));
     if (keys.length > 0) await chrome.storage.local.remove(keys);
     await refreshHistory();
-    importState.textContent = 'History deleted.';
+    importState.textContent = t().historyDeleted;
   })();
 });
 
@@ -352,12 +425,14 @@ async function loadSettings(): Promise<void> {
     chrome.storage.local.get('settingsMirror'),
   ]);
   settings = sanitizeSettings(sync.settings ?? local.settingsMirror);
-  applySettingsToForm(settings);
 }
 
 async function boot(): Promise<void> {
+  fillLanguageOptions();
   fillChimeOptions();
   await loadSettings();
+  applySettingsToForm(settings);
+  applyStaticText();
   await refreshHistory();
 
   const snapshot: StateSnapshot | null = await chrome.runtime
@@ -367,18 +442,20 @@ async function boot(): Promise<void> {
     warning.hidden = false;
     warning.textContent = snapshot.storageWarning;
   }
-
-  const version = chrome.runtime.getManifest().version;
-  $('#version-line').textContent = `Version ${version} · MIT licensed · github.com/tan-yang/gazpacho`;
 }
 
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === 'sync' && 'settings' in changes) {
     const fresh = sanitizeSettings(changes.settings?.newValue);
+    const langChanged = fresh.lang !== settings.lang;
     settings = fresh;
     // Do not stomp the field the user is currently editing.
     const active = document.activeElement;
     if (!active || !(active instanceof HTMLInputElement)) applySettingsToForm(fresh);
+    if (langChanged) {
+      applyStaticText();
+      refreshHistory(lastRecords);
+    }
   }
   if (area === 'local' && Object.keys(changes).some((k) => k.startsWith('hist:'))) {
     void refreshHistory();

@@ -100,6 +100,20 @@ describe('completion honours settings', () => {
     expect(String(note?.options.message)).toMatch(/long break/i);
     vi.useRealTimers();
   });
+
+  it('localizes the notification in the configured language', async () => {
+    const { enqueue } = await freshRunner();
+    const rt = runningRuntime({ ...DEFAULT_SETTINGS, longBreakInterval: 1, lang: 'zh_CN' });
+
+    vi.setSystemTime(T0 + 1000);
+    await enqueue(rt, { type: 'PHASE_END', endTime: T0 });
+    await flush();
+
+    const note = fake.notifications[0];
+    expect(String(note?.options.title)).toBe('专注完成');
+    expect(String(note?.options.message)).toBe('该长休息了。');
+    vi.useRealTimers();
+  });
 });
 
 describe('start honours the tick switch', () => {
