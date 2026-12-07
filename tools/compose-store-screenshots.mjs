@@ -133,7 +133,17 @@ const shots = [
     body: ['Timestamps, not tick loops.', 'Pause it, sleep the laptop, close the tab.', 'The countdown is still right.'],
   },
   {
-    out: '2-options.png',
+    out: '2-settings.png',
+    frame: path.join(RAW, 'store-settings-raw.png'),
+    frameWidth: 760,
+    x: 510,
+    y: 170,
+    kicker: 'CUSTOMIZE',
+    title: ['Your intervals.', 'Your language.'],
+    body: ['1-1440 minutes per phase, 1-24 sessions per cycle.', 'Ten UI languages, picked by you.'],
+  },
+  {
+    out: '3-history.png',
     frame: path.join(RAW, 'store-history-raw.png'),
     frameWidth: 760,
     x: 510,
@@ -143,7 +153,7 @@ const shots = [
     body: ['No account, no server, no paywall.', 'CSV and JSON backups anytime.'],
   },
   {
-    out: '3-dark.png',
+    out: '4-dark.png',
     frame: path.join(RAW, 'store-popup-dark-raw.png'),
     frameWidth: 460,
     x: 760,
@@ -199,6 +209,12 @@ for (const shot of shots) {
     '-composite',
     capPath,
     '-composite',
+    // Opaque 8-bit sRGB: the Web Store rejects 16-bit PNGs, and the composite already
+    // fills the whole canvas so the alpha channel is dead weight.
+    '-background', BG,
+    '-alpha', 'remove',
+    '-alpha', 'off',
+    '-depth', '8',
     '-strip',
     path.join(OUT, shot.out),
   ]);

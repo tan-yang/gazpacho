@@ -168,10 +168,13 @@ try {
     popup.sessionId,
     `(async () => {
       const p = (n) => String(n).padStart(2, '0');
+      // Pin the UI language: the store listing is English, so screenshots must be too.
+      // Without this the page follows the browser's UI language, which on a developer
+      // machine is often not English, and reviewers see a mismatch.
       const settings = {
         workMinutes: 25, shortBreakMinutes: 5, longBreakMinutes: 15, longBreakInterval: 4,
         tickEnabled: false, tickVolume: 0.35, chimeId: 'chime', chimeEnabled: true,
-        notificationsEnabled: true, autoStartNext: false
+        notificationsEnabled: true, autoStartNext: false, lang: 'en'
       };
       await chrome.storage.sync.set({ settings });
       await chrome.storage.local.set({ settingsMirror: settings });
@@ -249,6 +252,35 @@ try {
   );
   await writeFile('/tmp/opencode/store-history-raw.png', Buffer.from(clipShot.data, 'base64'));
   console.log('history card clip:', JSON.stringify(clip));
+
+  // The settings block (header + intervals + sound cards): the listing claims custom
+  // intervals and ten UI languages, so the screenshots need to actually show them.
+  const settingsClip = JSON.parse(
+    await ev(
+      options.sessionId,
+      `(() => {
+        // Clip to the .page container, not the viewport: at 1080px wide the page is 880px
+        // with empty margins, and those margins would shrink the card in the store shot.
+        const page = document.querySelector('.page').getBoundingClientRect();
+        const head = document.querySelector('.page-head').getBoundingClientRect();
+        const cards = [...document.querySelectorAll('.card')];
+        const last = cards[1].getBoundingClientRect();
+        return JSON.stringify({
+          x: Math.round(page.left) - 12,
+          y: Math.round(head.top + window.scrollY) - 12,
+          width: Math.round(page.width) + 24,
+          height: Math.round(last.bottom - head.top) + 24,
+        });
+      })()`,
+    ),
+  );
+  const settingsShot = await cdp.send(
+    'Page.captureScreenshot',
+    { format: 'png', captureBeyondViewport: true, clip: { ...settingsClip, scale: 1 } },
+    options.sessionId,
+  );
+  await writeFile('/tmp/opencode/store-settings-raw.png', Buffer.from(settingsShot.data, 'base64'));
+  console.log('settings clip:', JSON.stringify(settingsClip));
 
   // Also keep a full-page capture for reference.
   await ev(options.sessionId, 'window.scrollTo(0, 0)');

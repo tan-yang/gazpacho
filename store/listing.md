@@ -3,7 +3,7 @@
 Everything the store dashboard asks for, in the order it asks for it. Character counts are
 verified against the limits.
 
-## Item name (45 / 75)
+## Item name (25 / 75)
 
 ```
 Gazpacho — Pomodoro Timer
@@ -11,7 +11,7 @@ Gazpacho — Pomodoro Timer
 
 "Pomodoro Timer" must stay in the name: it is the query people actually type.
 
-## Short description (114 / 132)
+## Short description (115 / 132)
 
 ```
 Free Pomodoro timer, a Marinara alternative. No account, no ads. Toolbar countdown, custom intervals, free history.
@@ -29,6 +29,8 @@ Gazpacho is a free Pomodoro timer for Chrome. No account. No ads. No tracking. N
 • Pause and resume that actually work
 • Tick sound and gentle chimes, generated in the browser — no audio files
 • History and statistics, stored locally on your device, exportable to CSV or JSON at any time
+• Ten UI languages you pick yourself: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil), Français, Deutsch, Русский
+• Dark mode, following your system theme
 • Keyboard shortcuts: start/pause, reset, skip
 • Settings sync across your Chrome browsers with your own Google account — free, and no server of ours is involved
 
@@ -61,19 +63,33 @@ pomodoro timer, marinara alternative, focus timer, tomato timer, study timer
 
 ## Screenshots
 
-`store/screenshots/*.png`, all 1280x800, regenerated from the real extension with
+`store/screenshots/*.png`, all 1280x800, opaque 8-bit sRGB PNG (the store rejects 16-bit),
+regenerated from the real extension with
 `node tools/make-store-assets.mjs dist && node tools/compose-store-screenshots.mjs`.
+The capture pins the UI language to English, so the screenshots match the listing below.
 
 | File               | Shows                                          |
 | ------------------ | ---------------------------------------------- |
 | `1-popup.png`      | Running focus session with the dial and dots   |
-| `2-options.png`    | History card with the 14-day chart and export  |
-| `3-dark.png`       | The same popup in dark mode                    |
+| `2-settings.png`   | Intervals, sound and the language menu         |
+| `3-history.png`    | History card with the 14-day chart and export  |
+| `4-dark.png`       | The same popup in dark mode                    |
 
 ## Promotional tile (440x280)
 
 Not required, and the small promo tile is only used if the listing gets featured. Skip
 rather than ship a rushed one.
+
+## Privacy policy URL
+
+Required by the dashboard. Use the GitHub URL:
+
+```
+https://github.com/tan-yang/gazpacho/blob/main/PRIVACY.md
+```
+
+`PRIVACY.md` in the repo root covers storage locations, the four permissions, what is never
+collected, and how a user deletes or exports everything.
 
 ## Privacy practices (dashboard questionnaire)
 

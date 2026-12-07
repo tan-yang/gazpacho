@@ -95,6 +95,17 @@ Load `dist/` from `chrome://extensions` with Developer mode and "Load unpacked".
 `chrome.alarms` wake-up, the offscreen audio document, auto-advance, and survival across a
 hard browser restart. Set `CHROME_BIN` if Chromium is not at `/usr/bin/chromium-browser`.
 
+### Publishing
+
+```bash
+npm run verify && npm run zip     # produces gazpacho-<version>.zip at the repo root
+```
+
+`store/listing.md` holds the dashboard copy (name, short and detailed description,
+permission justifications, privacy answers) with the store's character limits. Screenshots
+and the listing language must agree: `tools/make-store-assets.mjs` pins the UI to English
+for that reason. `PRIVACY.md` is the privacy policy URL the dashboard asks for.
+
 ### Adding a language
 
 1. Copy `src/core/locales/en.ts` to the new code (e.g. `it.ts`) and translate every value.
