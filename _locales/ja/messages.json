@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "Gazpacho — ポモドーロタイマー",
+    "description": "Extension name shown in the Chrome Web Store and the extensions page"
+  },
+  "appDescription": {
+    "message": "無料のポモドーロタイマー。アカウント不要、広告なし。残り時間はツールバーに、履歴はあなたの端末に。",
+    "description": "Short description shown in the Chrome Web Store"
+  }
+}

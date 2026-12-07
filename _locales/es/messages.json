@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "Gazpacho — temporizador Pomodoro",
+    "description": "Extension name shown in the Chrome Web Store and the extensions page"
+  },
+  "appDescription": {
+    "message": "Temporizador Pomodoro gratis. Sin cuenta, sin anuncios. La cuenta atrás en la barra y el historial en tu equipo.",
+    "description": "Short description shown in the Chrome Web Store"
+  }
+}

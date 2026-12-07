@@ -30,7 +30,8 @@ statistics are free, forever.
   local and is never synced.
 - **Ten languages**, picked from a menu in the options page rather than forced to follow
   your browser: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil),
-  Français, Deutsch, Русский. The choice syncs with your settings.
+  Français, Deutsch, Русский. The choice syncs with your settings. The item name and short
+  description are also localized through `_locales/`, so the Chrome Web Store lists all ten.
 
 ## Permissions, and why each one exists
 
@@ -102,11 +103,17 @@ npm run verify && npm run zip     # produces gazpacho-<version>.zip at the repo 
 ```
 
 `store/listing.md` holds the dashboard copy (name, short and detailed description,
-permission justifications, privacy answers) with the store's character limits. Screenshots
-and the listing language must agree: `tools/make-store-assets.mjs` pins the UI to English
-for that reason. `PRIVACY.md` is the privacy policy URL the dashboard asks for.
+permission justifications, privacy answers) with the store's character limits. The item name
+and short description come from `_locales/`, not the dashboard, so edit those JSON files
+before re-uploading. Screenshots and the listing language must agree:
+`tools/make-store-assets.mjs` pins the UI to English for that reason. `PRIVACY.md` is the
+privacy policy URL the dashboard asks for.
 
 ### Adding a language
+
+There are two separate string systems, and a new language usually means touching both.
+
+**1. The in-app interface** (`src/core/locales/`):
 
 1. Copy `src/core/locales/en.ts` to the new code (e.g. `it.ts`) and translate every value.
    Keep the `{n}` / `{done}` placeholders intact.
@@ -114,6 +121,19 @@ for that reason. `PRIVACY.md` is the privacy policy URL the dashboard asks for.
    `src/core/locale-table.ts`.
 3. `npm test` fails if any key is missing, empty, or has different placeholders than
    English — that is deliberate, so a half-translated language cannot ship.
+
+**2. The Chrome Web Store identity** (`_locales/`):
+
+1. Add `_locales/<locale>/messages.json` with `appName` and `appDescription`. Only those two
+   keys are needed: the manifest uses `__MSG_appName__` and `__MSG_appDescription__`, and the
+   store reads both from here. Keep the brand name first, e.g. `Gazpacho — minuterie Pomodoro`.
+2. Keep `appDescription` at or under 132 characters and `appName` at or under 75, since those
+   are the store's limits. `npm run check` enforces both, plus the brand prefix and the word
+   "Pomodoro" in the default locale.
+3. Add a matching short and detailed description to `store/listing.md` for that locale.
+
+The two systems share no strings on purpose: the interface is switchable inside the app,
+while the store name follows the browser the visitor is using.
 
 ### Building the icons
 
@@ -133,16 +153,18 @@ looking round at 16 px.
 ### Layout
 
 ```
+_locales/       store identity: appName and appDescription per language (__MSG_ in manifest)
 src/core/       pure logic (settings, cycle, state machine, badge, history, sound spec)
 src/core/locales/ one file per language; every key must exist in every language
 src/background/ service worker: storage, alarms, runner, offscreen lifecycle
 src/offscreen/  WebAudio host (tick + chimes)
 src/popup/      single-screen popup
-src/options/    intervals, sound, history, export/import, language
+src/options/    intervals, sound, history, export/import, language, author notes
 test/           vitest suites, including a fake chrome and runner integration tests
 scripts/        build, package guard, spec audit, zip
 tools/          icon generator, store-asset capture, screenshots, promo tile
 store/          listing copy, screenshots, promo tile (not shipped in the package)
+icons/apps/     icons for the two extensions recommended in the About card
 ```
 
 Everything that decides *what happens* lives in `src/core` and is a pure function of

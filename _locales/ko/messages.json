@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "Gazpacho — 뽀모도로 타이머",
+    "description": "Extension name shown in the Chrome Web Store and the extensions page"
+  },
+  "appDescription": {
+    "message": "무료 뽀모도로 타이머. 계정도 광고도 없습니다. 남은 시간은 툴바에, 기록은 당신의 기기에.",
+    "description": "Short description shown in the Chrome Web Store"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "Gazpacho — timer Pomodoro",
+    "description": "Extension name shown in the Chrome Web Store and the extensions page"
+  },
+  "appDescription": {
+    "message": "Timer Pomodoro grátis. Sem conta, sem anúncios. A contagem fica na barra e o histórico no seu aparelho.",
+    "description": "Short description shown in the Chrome Web Store"
+  }
+}

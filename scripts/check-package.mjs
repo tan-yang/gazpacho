@@ -58,8 +58,73 @@ for (const p of FORBIDDEN_PERMISSIONS) {
 if (manifest.host_permissions?.length) fail('host_permissions must be empty');
 if (manifest.optional_permissions?.length) note(`optional_permissions present: ${manifest.optional_permissions}`);
 if (manifest.manifest_version !== 3) fail('manifest_version must be 3');
-if (!manifest.name.includes('Pomodoro')) fail('name must contain "Pomodoro" for search');
 if (manifest.content_scripts?.length) fail('content scripts are not part of the MVP');
+
+// --- localization ----------------------------------------------------------
+// The item name and description live in _locales so the Chrome Web Store can list a
+// localized name per language. A missing default locale, a missing message, or a locale
+// folder without a messages.json would silently fall back to an empty name in the store.
+if (manifest.name !== '__MSG_appName__') fail('name must be __MSG_appName__');
+if (manifest.description !== '__MSG_appDescription__') fail('description must be __MSG_appDescription__');
+if (!manifest.default_locale) fail('default_locale is required when using __MSG_ placeholders');
+
+const localesDir = path.join(dist, '_locales');
+if (!existsSync(localesDir)) {
+  fail('_locales/ was not copied into the package');
+} else {
+  const localeNames = (await readdir(localesDir, { withFileTypes: true }))
+    .filter((e) => e.isDirectory())
+    .map((e) => e.name);
+
+  if (!localeNames.includes(manifest.default_locale)) {
+    fail(`default_locale "${manifest.default_locale}" has no _locales/${manifest.default_locale}/messages.json`);
+  }
+
+  for (const locale of localeNames) {
+    const file = path.join(localesDir, locale, 'messages.json');
+    if (!existsSync(file)) {
+      fail(`_locales/${locale}/messages.json is missing`);
+      continue;
+    }
+    let messages;
+    try {
+      messages = JSON.parse(await readFile(file, 'utf8'));
+    } catch {
+      fail(`_locales/${locale}/messages.json is not valid JSON`);
+      continue;
+    }
+    for (const key of ['appName', 'appDescription']) {
+      const value = messages[key]?.message;
+      if (typeof value !== 'string' || value.trim() === '') {
+        fail(`_locales/${locale}/messages.json has no usable "${key}"`);
+      }
+    }
+    // Chrome rejects a store description over 132 characters; catch it here, not at upload.
+    const desc = messages.appDescription?.message ?? '';
+    if (desc.length > 132) fail(`_locales/${locale} appDescription is ${desc.length} chars (max 132)`);
+    if ((messages.appName?.message ?? '').length > 75) {
+      fail(`_locales/${locale} appName is too long (max 75)`);
+    }
+  }
+
+  const defaultName = JSON.parse(
+    await readFile(path.join(localesDir, manifest.default_locale, 'messages.json'), 'utf8'),
+  ).appName?.message ?? '';
+  if (!defaultName.includes('Pomodoro')) {
+    fail('the default-locale name must contain "Pomodoro" for search');
+  }
+  // The brand stays first in every locale. The end-to-end harnesses find the extension by
+  // looking for "Gazpacho" in the manifest name, so a locale that drops it breaks them.
+  for (const locale of localeNames) {
+    const name = JSON.parse(
+      await readFile(path.join(localesDir, locale, 'messages.json'), 'utf8'),
+    ).appName?.message ?? '';
+    if (!name.startsWith('Gazpacho')) {
+      fail(`_locales/${locale} appName must start with "Gazpacho"`);
+    }
+  }
+  note(`${localeNames.length} locales: ${localeNames.sort().join(', ')}`);
+}
 
 // --- files -----------------------------------------------------------------
 const files = await walk(dist);

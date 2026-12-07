@@ -52,6 +52,13 @@ async function copyStatic() {
   if (existsSync(icons)) {
     await cp(icons, path.join(dist, 'icons'), { recursive: true });
   }
+  // Chrome reads the item name and description from _locales. The in-app language picker
+  // is a separate system (src/core/locales), so the two never share strings.
+  const locales = path.join(root, '_locales');
+  if (!existsSync(locales)) {
+    throw new Error('_locales/ is missing: manifest uses __MSG_appName__ and would not load');
+  }
+  await cp(locales, path.join(dist, '_locales'), { recursive: true });
   // Dev builds leave a marker so the package guard can refuse to ship them.
   if (dev) {
     await writeFile(

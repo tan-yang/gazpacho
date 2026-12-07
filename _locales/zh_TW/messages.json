@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "Gazpacho — 番茄鐘計時器",
+    "description": "Extension name shown in the Chrome Web Store and the extensions page"
+  },
+  "appDescription": {
+    "message": "免費的番茄鐘。沒有帳號，沒有廣告，倒數就在工具列上，歷史只留在你自己的電腦裡。",
+    "description": "Short description shown in the Chrome Web Store"
+  }
+}
