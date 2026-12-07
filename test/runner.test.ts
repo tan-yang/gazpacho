@@ -50,7 +50,7 @@ describe('runner: lifecycle', () => {
     expect(fake.local.timer).toMatchObject({ status: 'running' });
     expect(fake.alarms.has('gz.phase')).toBe(true);
     expect(fake.alarms.has('gz.badge')).toBe(true);
-    expect(fake.badge.text).toMatch(/^\d+m$/);
+    expect(fake.badge.text).toMatch(/^\d{1,2}$/);
   });
 
   it('pause clears alarms and stores the remainder', async () => {
@@ -233,7 +233,7 @@ describe('runner: reconcile after sleep', () => {
     // A write here would fire storage.onChanged once a minute for nothing, and the popup
     // listens to that event, so it would re-request state in a loop.
     expect(fake.log.filter((l) => l.startsWith('set:'))).toEqual([]);
-    expect(fake.badge.text).toMatch(/\d+m/);
+    expect(fake.badge.text).toMatch(/^\d{1,2}$/);
   });
 });
 

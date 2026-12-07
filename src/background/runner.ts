@@ -9,7 +9,7 @@
 import { reduce } from '../core/timer.js';
 import type { Effect, SessionRecord, TimerEvent, TimerState } from '../core/timer.js';
 import type { Settings } from '../core/settings.js';
-import { badgeColor, badgeText } from '../core/badge-format.js';
+import { badgeColor, badgeText, describeRemaining } from '../core/badge-format.js';
 import { todaySummary } from '../core/history.js';
 import { messagesFor } from '../core/locale-table.js';
 import type { ToOffscreen } from '../shared/messages.js';
@@ -32,7 +32,7 @@ export interface Runtime {
 const NOTIFICATION_ICON = 'icons/icon-128.png';
 let activeNotificationIds: string[] = [];
 
-async function renderBadge(state: TimerState, now: number): Promise<void> {
+async function renderBadge(state: TimerState, settings: Settings, now: number): Promise<void> {
   const text = badgeText(state, now);
   const color = badgeColor(state);
   await Promise.all([
@@ -42,13 +42,20 @@ async function renderBadge(state: TimerState, now: number): Promise<void> {
   if (text.length > 0) {
     await chrome.action.setBadgeTextColor({ color: '#ffffff' }).catch(() => undefined);
   }
+
+  // The badge only has room for a bare number, so the tooltip carries the full time and
+  // which phase it belongs to. Hovering is how a user confirms that "24" is 24 minutes.
+  const m = messagesFor(settings.lang);
+  const phaseName =
+    state.status === 'paused'
+      ? m.paused
+      : state.phase === 'work'
+        ? m.phaseFocus
+        : state.phase === 'short'
+          ? m.phaseShortBreak
+          : m.phaseLongBreak;
   await chrome.action.setTitle({
-    title:
-      state.status === 'idle'
-        ? 'Gazpacho — ready'
-        : state.status === 'paused'
-          ? 'Gazpacho — paused'
-          : `Gazpacho — ${state.phase === 'work' ? 'focus' : 'break'}`,
+    title: `${phaseName} · ${describeRemaining(state, now)}`,
   });
 }
 
@@ -138,7 +145,7 @@ async function runEffect(rt: Runtime, effect: Effect, state: TimerState): Promis
       return;
 
     case 'badge':
-      await renderBadge(state, Date.now());
+      await renderBadge(state, rt.settings, Date.now());
       return;
 
     case 'tick': {
@@ -191,5 +198,5 @@ export async function runReconcile(rt: Runtime): Promise<void> {
 
 /** Redraw the badge without touching scheduling. */
 export async function renderAll(rt: Runtime): Promise<void> {
-  await renderBadge(rt.state, Date.now());
+  await renderBadge(rt.state, rt.settings, Date.now());
 }

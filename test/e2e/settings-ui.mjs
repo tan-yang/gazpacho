@@ -246,7 +246,7 @@ try {
   await ev(`chrome.runtime.sendMessage({ target: 'background', type: 'command', command: 'reset' })`);
   await sleep(400);
   const badge = await ev('chrome.action.getBadgeText({})');
-  check('the badge follows the configured focus length', badge === '25m', badge);
+  check('the badge follows the configured focus length', badge === '25', badge);
 } catch (e) {
   console.error('HARNESS ERROR:', e.message);
   results.push({ name: 'harness', ok: false });

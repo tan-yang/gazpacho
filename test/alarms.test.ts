@@ -59,7 +59,7 @@ describe('alarm plan', () => {
     }
     // Now strictly inside the final minute.
     expect(remainingMs(state, now)).toBeLessThanOrEqual(MINUTE_MS);
-    expect(badgeText(state, now)).toMatch(/^\d+s$/);
+    expect(badgeText(state, now)).toMatch(/^\d+$/);
   });
 
   it('walks one second at a time during the final minute', () => {
@@ -73,7 +73,7 @@ describe('alarm plan', () => {
       seen.push(badgeText(state, next));
       now = next;
     }
-    expect(seen).toEqual(['4s', '3s', '2s', '1s']);
+    expect(seen).toEqual(['4', '3', '2', '1']);
     // Once a second or less remains there is nothing left to show.
     expect(nextBadgeBoundary(state, now)).toBeNull();
   });
@@ -108,7 +108,7 @@ describe('alarm plan', () => {
     const first = nextBadgeBoundary(state, T0);
     expect(first).not.toBeNull();
     // One second later the label is still seconds.
-    expect(badgeText(state, first as number)).toBe('59s');
+    expect(badgeText(state, first as number)).toBe('59');
   });
 
   it('never plans a boundary in the past or on the same instant twice', () => {

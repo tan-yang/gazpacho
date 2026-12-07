@@ -193,10 +193,10 @@ try {
   );
 
   const badge = await ev('chrome.action.getBadgeText({})');
-  const badgeMinutes = badge.endsWith('m') ? Number.parseInt(badge, 10) : 0;
+  const badgeMinutes = /^\d+$/.test(badge) ? Number.parseInt(badge, 10) : 0;
   check(
     'the badge stays readable after the jump',
-    /^(\d+[ms]|\d+h)$/.test(badge) && badgeMinutes <= 25,
+    /^(\d{1,2}|\d{1,2}h)$/.test(badge) && badgeMinutes <= 25,
     badge,
   );
 

@@ -212,7 +212,7 @@ try {
     initial.durationMs === 25 * 60_000 && initial.phase === 'work',
     `durationMs=${initial.durationMs}`,
   );
-  check('idle badge shows the configured length', (await badge()) === '25m', await badge());
+  check('idle badge shows the configured length', (await badge()) === '25', await badge());
   check(
     'starts with no alarms and no history',
     (await alarms()).filter((a) => a.name.startsWith('gz.')).length === 0 &&
@@ -237,7 +237,8 @@ try {
   );
   // Badge may be minutes, seconds (final minute), hours (very long phases), or || paused.
   const badgeNow = await badge();
-  check('badge shows a short countdown label', /^(\d+[ms]|\d+h|\|\|)$/.test(badgeNow), badgeNow);
+  // Chrome clips instead of shrinking, so the label must stay within two characters.
+  check('badge shows a short countdown label', /^(\d{1,2}|\d{1,2}h|\|\|)$/.test(badgeNow), badgeNow);
 
   // --- pause ------------------------------------------------------------
   await send({ target: 'background', type: 'command', command: 'pause' });

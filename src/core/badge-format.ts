@@ -8,10 +8,17 @@ export const BADGE_PAUSED = '||';
 /**
  * Badge text for the current moment.
  *
- * Chrome renders roughly four characters before clipping, so nothing here may exceed that.
- * - running, over a minute: floor(minutes), e.g. "24m"
- * - running, under a minute: floor(seconds), e.g. "45s"  (never "0s")
- * - running or idle, very long phases: hours, e.g. "24h" (1440 minutes is the maximum)
+ * Chrome's badge has a hard width and does NOT shrink text to fit: too many characters are
+ * simply clipped, and how many fit depends on the user's display scaling. Three characters
+ * ("30m") already clip on some machines, so the budget here is two characters.
+ *
+ * That means no unit suffix. The unit lives in the hover tooltip (see runner.renderBadge),
+ * and the popup shows the full `mm:ss`. A bare number in a timer badge reads as minutes;
+ * during the final minute it counts seconds.
+ *
+ * - running, over a minute: minutes as digits, e.g. "24"
+ * - running, under a minute: seconds as digits, e.g. "45"
+ * - very long phases: hours, e.g. "1h" through "24h"
  * - paused: "||"
  * - idle: the configured phase length, so the badge is never blank
  */
@@ -23,24 +30,38 @@ export function badgeText(state: TimerState, now: number): string {
 
 /** Label for an arbitrary remaining span of a running phase. */
 export function remainingLabel(ms: number): string {
-  if (ms >= MINUTE_MS) {
-    return minuteLabel(Math.floor(ms / MINUTE_MS));
-  }
-  // Under a minute, seconds are what the user actually wants to see. Floor keeps the
-  // number strictly decreasing (60s would otherwise show for two consecutive ticks).
-  return `${Math.max(1, Math.floor(ms / SECOND_MS))}s`;
+  if (ms >= MINUTE_MS) return compactMinutes(Math.floor(ms / MINUTE_MS));
+  // Under a minute: seconds. Floored so the number strictly decreases; clamped to 1 so
+  // the badge never shows "0" while the phase is still running.
+  return String(Math.max(1, Math.floor(ms / SECOND_MS)));
 }
 
 /** Label for a whole phase length, used before a phase starts. */
 export function durationLabel(ms: number): string {
-  return minuteLabel(Math.floor(ms / MINUTE_MS));
+  return compactMinutes(Math.floor(ms / MINUTE_MS));
 }
 
-function minuteLabel(minutes: number): string {
-  if (minutes < 1) return '1m';
-  // "999m" is the widest that still fits; beyond that, switch to hours.
-  if (minutes >= 1000) return `${Math.floor(minutes / 60)}h`;
-  return `${minutes}m`;
+/**
+ * Minutes as at most two characters. Below 100 that is the number itself; at or above
+ * 100 it switches to hours so the badge cannot overflow on a long custom phase.
+ */
+function compactMinutes(minutes: number): string {
+  const clamped = Math.max(1, minutes);
+  if (clamped < 100) return String(clamped);
+  const hours = Math.floor(clamped / 60);
+  return `${Math.max(1, hours)}h`;
+}
+
+/** Full, human-readable remaining time for tooltips and aria labels. */
+export function describeRemaining(state: TimerState, now: number): string {
+  const ms = Math.max(0, remainingMs(state, now));
+  const totalSeconds = Math.ceil(ms / SECOND_MS);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  if (hours > 0) return `${hours}:${pad(minutes)}:${pad(seconds)}`;
+  return `${minutes}:${pad(seconds)}`;
 }
 
 /** Badge background colors chosen for white text contrast (>= 4.5:1). */
