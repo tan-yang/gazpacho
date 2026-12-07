@@ -141,7 +141,8 @@ src/popup/      single-screen popup
 src/options/    intervals, sound, history, export/import, language
 test/           vitest suites, including a fake chrome and runner integration tests
 scripts/        build, package guard, spec audit, zip
-tools/          icon generator, store-asset capture and composition
+tools/          icon generator, store-asset capture, screenshots, promo tile
+store/          listing copy, screenshots, promo tile (not shipped in the package)
 ```
 
 Everything that decides *what happens* lives in `src/core` and is a pure function of

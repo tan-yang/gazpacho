@@ -77,8 +77,9 @@ The capture pins the UI language to English, so the screenshots match the listin
 
 ## Promotional tile (440x280)
 
-Not required, and the small promo tile is only used if the listing gets featured. Skip
-rather than ship a rushed one.
+`store/promo-tile-440x280.png`, opaque 8-bit sRGB. Regenerate with
+`node tools/make-promo-tile.mjs`. Optional in the dashboard, but it is the image shown
+next to the listing in some store placements, and it was cheaper to make than to skip.
 
 ## Privacy policy URL
 
