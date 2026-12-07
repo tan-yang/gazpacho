@@ -5,3 +5,6 @@ dist/
 .vscode/
 *.log
 dist-e2e-dev/
+
+# Working notes kept out of the public repo (spec + competitive review).
+doc/

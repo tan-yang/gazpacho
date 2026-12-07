@@ -1,7 +1,7 @@
 /**
  * Icon generator.
  *
- * The master art lives in doc/icon.jpeg: a tomato pan drawn flat-on, on a cream plate.
+ * The master art lives in assets/icon-source.jpeg: a tomato pan drawn flat-on, on a cream plate.
  * For an app icon that reads as "an object", not "a circle", we cut the pan out of the
  * plate, tilt it 30° clockwise, give it a soft contact shadow, and downsample. A 45°
  * tilt was tried and made the elliptical pan body look elongated at 16px; 30° keeps the
@@ -17,7 +17,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
-const SRC = process.argv[2] ?? path.join(root, 'doc', 'icon.jpeg');
+const SRC = process.argv[2] ?? path.join(root, 'assets', 'icon-source.jpeg');
 const OUT = process.argv[3] ?? path.join(root, 'icons');
 const ANGLE = Number(process.env.GZ_ICON_ANGLE ?? -30); // ImageMagick: negative = counter-clockwise
 const SIZES = [16, 32, 48, 128];

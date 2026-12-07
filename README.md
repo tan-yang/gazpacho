@@ -118,7 +118,7 @@ for that reason. `PRIVACY.md` is the privacy policy URL the dashboard asks for.
 ### Building the icons
 
 `icons/*.png` are committed, so a plain checkout needs nothing extra. If you change
-`doc/icon.jpeg`, regenerate them with ImageMagick:
+`assets/icon-source.jpeg`, regenerate them with ImageMagick:
 
 ```
 node tools/make-icons.mjs            # cuts the pan out of the plate, tilts it 30° clockwise
