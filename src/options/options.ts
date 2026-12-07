@@ -54,13 +54,13 @@ const fields = {
   lang: $<HTMLSelectElement>('#lang'),
 };
 
-const saveState = $('#save-state');
-const importState = $('#import-state');
+const toast = $('#toast');
 const warning = $('#warning');
 const chart = $('#chart');
 
 let settings: Settings = sanitizeSettings(undefined);
 let saveTimer: number | null = null;
+let toastTimer: number | null = null;
 let lastRecords: SessionRecord[] = [];
 
 /** Current strings for the active language. */
@@ -184,7 +184,7 @@ async function save(): Promise<void> {
   await chrome.runtime
     .sendMessage({ target: 'background', type: 'settingsChanged' } satisfies ToBackground)
     .catch(() => null);
-  flash(saveState, t().saved);
+  showToast(t().saved, 'ok');
 }
 
 function scheduleSave(): void {
@@ -195,12 +195,26 @@ function scheduleSave(): void {
   }, 320);
 }
 
-function flash(el: HTMLElement, text: string): void {
-  el.textContent = text;
-  const timer = window.setTimeout(() => {
-    if (el.textContent === text) el.textContent = '';
-  }, 1800);
-  void timer;
+/**
+ * Page-level status line.
+ *
+ * The old "Saved" lived inside the intervals card, which read as if only the four number
+ * fields had been saved — but it also fired for the sound switches and the language menu.
+ * A single message pinned to the bottom of the viewport says the page saved, and the
+ * tone lets import errors stay visible instead of fading after a second and a half.
+ */
+function showToast(text: string, tone: 'ok' | 'error' = 'ok'): void {
+  toast.textContent = text;
+  toast.dataset.tone = tone;
+  toast.classList.add('visible');
+  if (toastTimer !== null) window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(
+    () => {
+      toast.classList.remove('visible');
+      toastTimer = null;
+    },
+    tone === 'error' ? 6000 : 1800,
+  );
 }
 
 for (const key of ['workMinutes', 'shortBreakMinutes', 'longBreakMinutes', 'longBreakInterval'] as const) {
@@ -339,7 +353,7 @@ $('#export-csv').addEventListener('click', () => {
   void (async () => {
     const records = await readAllRecords();
     download(`gazpacho-history-${stamp()}.csv`, 'text/csv', recordsToCsv(records));
-    flash(importState, format(t().exportedCsv, { n: records.length }));
+    showToast(format(t().exportedCsv, { n: records.length }), 'ok');
   })();
 });
 
@@ -347,7 +361,7 @@ $('#export-json').addEventListener('click', () => {
   void (async () => {
     const records = await readAllRecords();
     download(`gazpacho-history-${stamp()}.json`, 'application/json', recordsToJson(records, Date.now()));
-    flash(importState, format(t().exportedJson, { n: records.length }));
+    showToast(format(t().exportedJson, { n: records.length }), 'ok');
   })();
 });
 
@@ -362,9 +376,7 @@ $('#import-file').addEventListener('change', () => {
       // wrong file or hostile; refuse rather than hang the page.
       const MAX_IMPORT_BYTES = 8 * 1024 * 1024;
       if (file.size > MAX_IMPORT_BYTES) {
-        importState.textContent = format(m.tooLargeFile, {
-          mb: (file.size / 1024 / 1024).toFixed(1),
-        });
+        showToast(format(m.tooLargeFile, { mb: (file.size / 1024 / 1024).toFixed(1) }), 'error');
         input.value = '';
         return;
       }
@@ -373,7 +385,7 @@ $('#import-file').addEventListener('change', () => {
         ? csvToRecords(text)
         : jsonToRecords(text);
       if (parsed.records.length === 0) {
-        importState.textContent = m.unreadableFile;
+        showToast(m.unreadableFile, 'error');
         input.value = '';
         return;
       }
@@ -382,13 +394,15 @@ $('#import-file').addEventListener('change', () => {
       if (added > 0) await writeHistoryRecords(records);
       await refreshHistory();
       const skipped = parsed.skipped > 0 ? `, ${parsed.skipped}` : '';
-      importState.textContent =
+      showToast(
         added === 0
           ? format(m.importedNone, { n: parsed.records.length })
-          : format(m.importedNew, { n: added, skipped });
+          : format(m.importedNew, { n: added, skipped }),
+        'ok',
+      );
       input.value = '';
     } catch (error) {
-      importState.textContent = String(error instanceof Error ? error.message : error);
+      showToast(String(error instanceof Error ? error.message : error), 'error');
       input.value = '';
     }
   })();
@@ -411,7 +425,7 @@ $('#clear-history').addEventListener('click', () => {
     const keys = Object.keys(all).filter((k) => k.startsWith('hist:'));
     if (keys.length > 0) await chrome.storage.local.remove(keys);
     await refreshHistory();
-    importState.textContent = t().historyDeleted;
+    showToast(t().historyDeleted, 'ok');
   })();
 });
 

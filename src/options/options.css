@@ -6,7 +6,6 @@
   --line: #ecdfd2;
   --accent: #b91c1c;
   --accent-weak: #fbe3e0;
-  --ok: #15803d;
   --radius: 14px;
 }
 
@@ -22,6 +21,20 @@ body {
   font-size: 14px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  /* Labels behave like an application window, not a web page: dragging across the
+     settings must not produce a text selection. Fields below opt back in, because
+     there the user genuinely needs to select and edit. */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea,
+select,
+code,
+.selectable {
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 .page {
@@ -35,6 +48,27 @@ body {
   font-size: 26px;
   letter-spacing: -0.02em;
   color: var(--accent);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+/* The icon is the same asset Chrome draws in the toolbar, so the page and the toolbar
+   feel like one product. */
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 3px 6px rgb(42 26 18 / 14%));
+}
+
+.brand-text {
+  min-width: 0;
 }
 
 .page-head-row {
@@ -159,11 +193,46 @@ input[type='number'].invalid {
   line-height: 1.5;
 }
 
-.save-state {
-  margin: 6px 0 0;
-  min-height: 18px;
-  font-size: 12.5px;
-  color: var(--ok);
+/* Page-level status. Fixed to the viewport so it is unambiguously about the whole page,
+   not about whichever section happens to be above it. */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 20;
+  transform: translate(-50%, 12px);
+  max-width: min(420px, calc(100vw - 40px));
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #2f2018;
+  color: #fff8f1;
+  font-size: 13px;
+  font-weight: 550;
+  text-align: center;
+  box-shadow: 0 10px 24px rgb(42 26 18 / 22%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast[data-tone='error'] {
+  max-width: min(520px, calc(100vw - 40px));
+  border-radius: 12px;
+  background: #7f1d1d;
+  text-align: left;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: opacity 160ms ease;
+    transform: translate(-50%, 0);
+  }
 }
 
 .switch {
@@ -460,5 +529,18 @@ button.ghost {
   .banner {
     background: #3a2f1a;
     color: #f1d9a0;
+  }
+
+  /* The light-mode toast is darker than the page in dark mode too, so keep a rim so it
+     reads as a surface rather than a hole. */
+  .toast {
+    background: #f6ece4;
+    color: #2a1a12;
+    box-shadow: 0 10px 26px rgb(0 0 0 / 45%);
+  }
+
+  .toast[data-tone='error'] {
+    background: #b91c1c;
+    color: #fff8f1;
   }
 }

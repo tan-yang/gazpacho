@@ -167,6 +167,20 @@ try {
 
   check('defaults load into the form', (await shown('workMinutes')) === '25');
 
+  // The page header shows the same mark Chrome draws in the toolbar. A broken <img> would
+  // silently render nothing, so assert the asset actually decoded.
+  const brand = JSON.parse(
+    await ev(`(() => {
+      const img = document.querySelector('.brand-mark');
+      return JSON.stringify({
+        present: !!img,
+        loaded: !!img && img.complete && img.naturalWidth > 0,
+        width: img ? img.naturalWidth : 0,
+      });
+    })()`),
+  );
+  check('the header shows the product icon', brand.present && brand.loaded && brand.width >= 32, JSON.stringify(brand));
+
   // A normal edit.
   await typeInto('workMinutes', '40');
   await sleep(600);
@@ -237,6 +251,38 @@ try {
   })()`);
   await sleep(700);
   check('toggles save on change', (await stored())?.autoStartNext === true);
+
+  // The save confirmation must read as a page-level message, not as part of the
+  // intervals card (it used to sit inside that card and looked like a field's own status).
+  await typeInto('workMinutes', '41');
+  await sleep(800);
+  const toastState = JSON.parse(
+    await ev(`(() => {
+      const el = document.getElementById('toast');
+      const card = document.getElementById('settings-title').closest('.card');
+      return JSON.stringify({
+        exists: !!el,
+        visible: el ? el.classList.contains('visible') : false,
+        text: el ? el.textContent.trim() : '',
+        insideIntervalsCard: el ? card.contains(el) : true,
+        position: el ? getComputedStyle(el).position : '',
+      });
+    })()`),
+  );
+  check('the saved message is a page-level toast', toastState.exists && toastState.text.length > 0, toastState.text);
+  check('the toast escapes the intervals card', toastState.insideIntervalsCard === false);
+  check('the toast is visible right after a save', toastState.visible === true);
+  await sleep(1800);
+  check(
+    'the toast fades on its own',
+    (await ev(`document.getElementById('toast').classList.contains('visible')`)) === false,
+  );
+
+  // No text selection: this should feel like a window, not a document.
+  const selection = await ev(`getComputedStyle(document.body).userSelect`);
+  check('the options page does not select text', selection === 'none', selection);
+  const fieldSelection = await ev(`getComputedStyle(document.getElementById('workMinutes')).userSelect`);
+  check('inputs still allow selection', fieldSelection === 'text', fieldSelection);
 
   // The badge must reflect the new focus length when idle.
   await ev(`chrome.runtime.sendMessage({ target: 'background', type: 'settingsChanged' })`);

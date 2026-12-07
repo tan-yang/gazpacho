@@ -214,6 +214,17 @@ try {
   );
   check('idle badge shows the configured length', (await badge()) === '25', await badge());
   check(
+    'the popup does not select text',
+    (await fromPopup('getComputedStyle(document.body).userSelect')) === 'none',
+    await fromPopup('getComputedStyle(document.body).userSelect'),
+  );
+  check(
+    'the popup header shows the product icon',
+    await fromPopup(
+      '(() => { const i = document.querySelector(".brand-mark"); return !!i && i.complete && i.naturalWidth > 0; })()',
+    ),
+  );
+  check(
     'starts with no alarms and no history',
     (await alarms()).filter((a) => a.name.startsWith('gz.')).length === 0 &&
       (await history()).length === 0,

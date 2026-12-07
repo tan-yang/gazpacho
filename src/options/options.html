@@ -9,16 +9,22 @@
     <div class="page">
       <header class="page-head">
         <div class="page-head-row">
-          <h1>Gazpacho</h1>
+          <div class="brand">
+            <img class="brand-mark" src="icons/icon-128.png" alt="" width="44" height="44" draggable="false" />
+            <div class="brand-text">
+              <h1>Gazpacho</h1>
+              <p class="tagline" data-i18n="brandTagline"></p>
+            </div>
+          </div>
           <div class="lang-picker">
             <label for="lang" data-i18n="language">Language</label>
             <select id="lang"></select>
           </div>
         </div>
-        <p class="tagline" data-i18n="brandTagline"></p>
       </header>
 
       <section id="warning" class="banner" hidden></section>
+      <div id="toast" class="toast" role="status" aria-live="polite" data-tone="ok"></div>
 
       <main class="grid">
         <section class="card" aria-labelledby="settings-title">
@@ -57,7 +63,6 @@
           </div>
 
           <p class="hint" data-i18n="intervalsHint"></p>
-          <p id="save-state" class="save-state" role="status" aria-live="polite"></p>
         </section>
 
         <section class="card" aria-labelledby="sound-title">
@@ -126,8 +131,7 @@
               <input id="import-file" type="file" accept=".json,.csv,application/json,text/csv" />
             </label>
           </div>
-          <p id="history-note" class="hint" data-i18n="historyNote"></p>
-          <p id="import-state" class="save-state" role="status" aria-live="polite"></p>
+          <p class="hint" data-i18n="historyNote"></p>
 
           <details class="danger">
             <summary data-i18n="dangerZone"></summary>

@@ -104,6 +104,21 @@ hard browser restart. Set `CHROME_BIN` if Chromium is not at `/usr/bin/chromium-
 3. `npm test` fails if any key is missing, empty, or has different placeholders than
    English — that is deliberate, so a half-translated language cannot ship.
 
+### Building the icons
+
+`icons/*.png` are committed, so a plain checkout needs nothing extra. If you change
+`doc/icon.jpeg`, regenerate them with ImageMagick:
+
+```
+node tools/make-icons.mjs            # cuts the pan out of the plate, tilts it 30° clockwise
+GZ_ICON_ANGLE=-45 node tools/make-icons.mjs   # or override the tilt
+```
+
+The tilt matters: the source art is a pan drawn flat-on, which reads as a static circle at
+toolbar size. Rotating it puts the handles and the spoon on a diagonal. 30° was chosen over
+45° because the pan body is an ellipse — a full 45° stretches it and the silhouette stops
+looking round at 16 px.
+
 ### Layout
 
 ```
@@ -115,6 +130,7 @@ src/popup/      single-screen popup
 src/options/    intervals, sound, history, export/import, language
 test/           vitest suites, including a fake chrome and runner integration tests
 scripts/        build, package guard, spec audit, zip
+tools/          icon generator, store-asset capture and composition
 ```
 
 Everything that decides *what happens* lives in `src/core` and is a pure function of
