@@ -276,10 +276,18 @@ describe('badge boundaries', () => {
     expect(after).toBe(before - 1);
   });
 
-  it('has no boundary in the final minute', () => {
+  it('has a per-second boundary in the final minute', () => {
     const running = apply(idle(), { type: 'START' }, T0).state;
     const late = T0 + 24 * MIN + 30_000; // 30s left
-    expect(nextBadgeBoundary(running, late)).toBeNull();
+    const boundary = nextBadgeBoundary(running, late) as number;
+    expect(boundary).toBeGreaterThan(late);
+    expect(boundary - late).toBeLessThanOrEqual(1000);
+  });
+
+  it('has no boundary once under a second remains', () => {
+    const running = apply(idle(), { type: 'START' }, T0).state;
+    const almost = (running.endTime as number) - 500;
+    expect(nextBadgeBoundary(running, almost)).toBeNull();
   });
 });
 

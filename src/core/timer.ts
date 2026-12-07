@@ -58,7 +58,12 @@ export type Effect =
   | { type: 'badge' }
   | { type: 'tick'; on: boolean }
   | { type: 'chime' }
-  | { type: 'notify'; title: string; message: string };
+  | {
+      type: 'notify';
+      /** Semantic keys, so the runner can localize at the moment of display. */
+      titleKey: 'notifyFocusDone' | 'notifyBreakOver';
+      bodyKey: 'notifyBreakNext' | 'notifyBreakLong' | 'notifyReadyNext';
+    };
 
 export type TimerEvent =
   | { type: 'START' }
@@ -140,18 +145,31 @@ export function createIdleState(settings: Settings): TimerState {
   return initialState('work', settings, 0);
 }
 
-/** Next wall-clock moment at which the badge digits change, or null when they no longer can. */
+/**
+ * Next wall-clock moment at which the badge text changes, or null when it never will.
+ *
+ * Over a minute the digits drop once per minute. Under a minute the badge shows seconds, so
+ * the boundary is one second away — that is what makes the final countdown ticks visible in
+ * the toolbar. Chrome clamps an alarm to at least one second, which is exactly the cadence
+ * we want here.
+ */
 export function nextBadgeBoundary(state: TimerState, now: number): number | null {
   if (state.status !== 'running' || state.endTime === null) return null;
   const remaining = remainingMs(state, now);
   if (remaining <= 0) return null;
-  const minutes = Math.floor(remaining / MINUTE_MS);
-  if (minutes < 1) return null; // displays "<1m" until the phase ends
-  // floor(remaining / 60s) drops when remaining passes below minutes*60s. Chrome clamps an
-  // alarm to at least one second, so a phase that starts exactly on a whole minute has its
-  // first boundary fire ~1s late; that is within tolerance and keeps the badge in step
-  // with the popup, which also floors.
-  const delta = remaining - minutes * MINUTE_MS + 1;
+
+  if (remaining >= MINUTE_MS) {
+    // floor(remaining / 60s) drops when remaining passes below minutes*60s.
+    const minutes = Math.floor(remaining / MINUTE_MS);
+    const delta = remaining - minutes * MINUTE_MS + 1;
+    return now + Math.max(1, delta);
+  }
+
+  // Sub-minute: the seconds label changes every second. Below two seconds the label would
+  // stay at "1s" (it is floored at 1), so there is nothing left to schedule.
+  if (remaining < 2 * SECOND_MS) return null;
+  const seconds = Math.floor(remaining / SECOND_MS);
+  const delta = remaining - seconds * SECOND_MS + 1;
   return now + Math.max(1, delta);
 }
 
@@ -204,7 +222,12 @@ function transitionEffects(
   state: TimerState,
   settings: Settings,
   now: number,
-  opts: { completedPhase: Phase | null; nextPhase: Phase; doneInCycle: number; notifyBody: string },
+  opts: {
+    completedPhase: Phase | null;
+    nextPhase: Phase;
+    doneInCycle: number;
+    bodyKey: 'notifyBreakNext' | 'notifyBreakLong' | 'notifyReadyNext';
+  },
 ): { state: TimerState; effects: Effect[] } {
   const autoStart = settings.autoStartNext && opts.completedPhase !== null;
   const next = autoStart
@@ -222,8 +245,8 @@ function transitionEffects(
     if (settings.notificationsEnabled) {
       effects.push({
         type: 'notify',
-        title: opts.completedPhase === 'work' ? 'Focus session complete' : 'Break over',
-        message: opts.notifyBody,
+        titleKey: opts.completedPhase === 'work' ? 'notifyFocusDone' : 'notifyBreakOver',
+        bodyKey: opts.bodyKey,
       });
     }
     effects.push({ type: 'tick', on: next.status === 'running' && settings.tickEnabled });
@@ -377,12 +400,12 @@ export function reduce(state: TimerState, event: TimerEvent, now: number, settin
         completedPhase,
         nextPhase: pos.phase,
         doneInCycle: pos.doneInCycle,
-        notifyBody:
+        bodyKey:
           completedPhase === 'work'
             ? pos.phase === 'long'
-              ? 'Time for a long break.'
-              : 'Time for a short break.'
-            : 'Ready for the next focus session.',
+              ? 'notifyBreakLong'
+              : 'notifyBreakNext'
+            : 'notifyReadyNext',
       });
 
       return { state: next, effects, ...(session ? { session } : {}) };

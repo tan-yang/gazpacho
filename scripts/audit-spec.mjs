@@ -54,8 +54,8 @@ const checks = [
   },
   {
     n: 6,
-    name: 'badge floors minutes, shows <1m, reads the clock, contrast >= 4.5:1',
-    files: [['src/core/badge-format.ts', ['Math.floor', "'<1m'", 'contrastWithWhite']]],
+    name: 'badge never clips: floors minutes, shows seconds under a minute, contrast >= 4.5:1',
+    files: [['src/core/badge-format.ts', ['Math.floor', 'remainingLabel', 'contrastWithWhite']]],
     tests: ['test/badge.test.ts'],
   },
   {

@@ -235,7 +235,9 @@ try {
       runningAlarms.some((a) => a.name === 'gz.badge'),
     runningAlarms.map((a) => `${a.name}@${new Date(a.scheduledTime).toISOString().slice(11, 19)}`).join(' '),
   );
-  check('badge counts down in whole minutes', /^(\d+m|<1m)$/.test(await badge()), await badge());
+  // Badge may be minutes, seconds (final minute), hours (very long phases), or || paused.
+  const badgeNow = await badge();
+  check('badge shows a short countdown label', /^(\d+[ms]|\d+h|\|\|)$/.test(badgeNow), badgeNow);
 
   // --- pause ------------------------------------------------------------
   await send({ target: 'background', type: 'command', command: 'pause' });

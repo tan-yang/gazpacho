@@ -284,7 +284,7 @@ try {
   // In a dev build a "minute" is one second, so the badge can legitimately read up to
   // durationMs/1000 minutes. What must not happen is a runaway number.
   const maxLabel = Math.floor(afterJump.s.durationMs / 1000);
-  const shown = clampedBadge === '<1m' ? 0 : Number.parseInt(clampedBadge, 10);
+  const shown = Number.parseInt(clampedBadge, 10) || 0;
   check('badge never shows more than the phase length', shown <= maxLabel, `${clampedBadge} (max ${maxLabel}m)`);
 
   // --- rapid double clicks must not double-count --------------------------

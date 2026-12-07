@@ -22,12 +22,15 @@ let tickVolume = 0.35;
 let nextTickAt = 0;
 /** Number of tick tones actually scheduled. Lets a test prove ticks are being emitted. */
 let tickCount = 0;
+/** Number of chimes actually scheduled. Lets a test prove the preview button works. */
+let chimeCount = 0;
 
 /** Debug surface for the e2e harness: what the audio host believes it is doing. */
 function publishDebug(): void {
   (globalThis as { __gzAudio?: unknown }).__gzAudio = {
     ticking: tickTimer !== null,
     tickCount,
+    chimeCount,
     contextState: ctx?.state ?? 'none',
     contextTime: ctx?.currentTime ?? 0,
   };
@@ -74,6 +77,8 @@ async function playChime(chimeId: keyof typeof CHIME_RECIPES, volume: number): P
   const tones = CHIME_RECIPES[chimeId] ?? CHIME_RECIPES.chime;
   const now = audio.currentTime + 0.02;
   for (const tone of tones) playTone(tone, volume, now);
+  chimeCount += 1;
+  publishDebug();
   // Keep the document alive just long enough to finish the chime.
   keepAlive(fromTones(tones));
 }
