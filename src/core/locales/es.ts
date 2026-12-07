@@ -79,6 +79,59 @@ export const es: Messages = {
     'Pomodoro® es una marca registrada de Francesco Cirillo. Gazpacho no está afiliado, respaldado ni patrocinado por Francesco Cirillo.',
   versionLine: 'Versión {v} · Licencia MIT · github.com/tan-yang/gazpacho',
 
+  authorZoneTitle: 'Del autor, enlaces y una receta',
+  devNoteTitle: 'Una nota del autor',
+  devNoteIntro:
+    'Hago Gazpacho en mi tiempo libre, así que avanza despacio y hace poco. Que haga poco es a propósito.',
+  devNotePrivacy:
+    'Sin cuenta, sin anuncios, sin rastreo. No sé cuántas veces lo usas ni en qué días te concentras. El historial se queda en tu navegador, y puedes exportarlo y llevártelo.',
+  devNoteFeatures:
+    'Hay cosas que no pienso hacer: rachas, insignias, clasificaciones. Suelen hacer que la gente mire los números en vez de terminar el trabajo.',
+  devNotePermissions:
+    'Los permisos que pide están explicados arriba. No lee tus pestañas ni tu historial de navegación.',
+  devNoteSupport: 'Si te ayudó a perder la concentración alguna vez menos, invítame a un café',
+  recommendTitle: 'También en mi estantería',
+  tradingClockDesc:
+    'Un reloj para el mercado: muestra si cada bolsa está abierta ahora mismo.',
+  perritoDesc:
+    'Un cuidador del tiempo de pantalla con perrito. Un perrito te acompaña mientras navegas y te recuerda con suavidad que descanses.',
+
+  recipeTitle: 'La receta del gazpacho',
+  recipeIntro:
+    'El gazpacho es una sopa fría de Andalucía, en España, y en verano es cuando más se disfruta. La preparación es sencilla. Lo único que de verdad importa es que los tomates estén maduros.',
+  recipeIngredients: 'Ingredientes',
+  recipeServes: 'Para 4 personas',
+  ingredientTomatoes: 'Tomates maduros',
+  ingredientCucumber: 'Pepino',
+  ingredientPepper: 'Pimiento rojo',
+  ingredientGarlic: 'Ajo',
+  ingredientBread: 'Pan del día anterior, sin corteza',
+  ingredientOil: 'Aceite de oliva virgen extra',
+  ingredientVinegar: 'Vinagre de Jerez',
+  ingredientSalt: 'Sal',
+  amountToTaste: 'al gusto',
+  amountVinegar: '2 cucharadas',
+  ingredientWater: 'Agua helada, si quieres que quede más ligero',
+  recipeToppings:
+    'Para servir, si te apetece: tomate, pepino y pimiento en dados, picatostes, huevo cocido picado y un poco de aceite de oliva.',
+  recipeSteps: 'Preparación',
+  stepTomatoes:
+    'Haz una cruz en la base de los tomates, escáldalos 30 segundos en agua hirviendo y pásalos a agua fría. Pélalos, quítales las semillas y córtalos.',
+  stepVegetables:
+    'Pela el pepino y córtalo. Limpia el pimiento de semillas y nervios y córtalo. Pela el ajo.',
+  stepBread:
+    'Trocea el pan, remójalo en agua hasta que se ablande y escúrrelo bien.',
+  stepBlend:
+    'Pon el tomate, el pepino, el pimiento, el ajo y el pan en la batidora con la sal y el vinagre. Empieza a velocidad baja.',
+  stepOil:
+    'Añade el aceite poco a poco y sigue batiendo hasta que la sopa quede fina y de color uniforme.',
+  stepAdjust:
+    'Añade agua helada hasta que la textura te guste. Si la quieres más fina, pásala por un colador fino.',
+  stepSeason: 'Prueba y ajusta la sal y el vinagre.',
+  stepChill: 'Déjalo en la nevera al menos 2 horas. Debe estar bien frío al comerlo.',
+  stepServe:
+    'Sirve los acompañamientos en cuencos pequeños para que cada uno se ponga lo que quiera en la mesa.',
+
   notifyFocusDone: 'Sesión de concentración completada',
   notifyBreakOver: 'Descanso terminado',
   notifyBreakNext: 'Toca un descanso corto.',

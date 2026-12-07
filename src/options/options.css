@@ -482,8 +482,237 @@ button.ghost {
   font-size: 11.5px;
 }
 
+/* The about card's second danger zone: author note, recommendations, recipe. */
+.about-notes {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: rgba(120, 86, 62, 0.035);
+}
+
+.about-notes summary {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 13.5px;
+  color: var(--fg);
+  list-style: none;
+}
+
+/* Keep the native marker out of the flex row and draw our own consistent chevron. */
+.about-notes summary::-webkit-details-marker {
+  display: none;
+}
+
+.about-notes summary::before {
+  content: '▸';
+  color: var(--accent);
+  font-size: 11px;
+  transition: transform 0.15s ease;
+}
+
+.about-notes[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.notes-title {
+  font-weight: 600;
+}
+
+.notes-tag {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+/* Each section gets a visible divider so the blocks read as separate pages. */
+.danger-body > section {
+  padding-top: 18px;
+}
+
+.danger-body > section + section {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.danger-body h3 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.danger-body h4 {
+  margin: 16px 0 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.danger-body p {
+  margin: 0 0 10px;
+  line-height: 1.65;
+}
+
+.danger-body a {
+  color: var(--accent);
+}
+
+.danger-body a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.support-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.support-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.support-chip {
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.support-chip:hover {
+  border-color: var(--accent);
+}
+
+.recommend-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recommend-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.recommend-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.recommend-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.recommend-text a {
+  font-weight: 600;
+}
+
+.recommend-desc {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* A bordered recipe card, visually separate from the two note sections above it. */
+.recipe {
+  margin-top: 10px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(196, 112, 58, 0.07);
+}
+
+.recipe h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg);
+}
+
+.recipe h4 {
+  margin: 16px 0 7px;
+}
+
+.recipe-serves {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* Two-column ingredient list: amounts right-aligned, names on the same baseline. */
+.ingredients {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 3px 14px;
+  margin: 0;
+}
+
+.ingredients dt {
+  min-width: 56px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  text-align: right;
+}
+
+.ingredients dd {
+  margin: 0;
+}
+
+.recipe-toppings {
+  margin: 8px 0 0 !important;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.steps li {
+  margin: 0 0 8px;
+  padding-left: 4px;
+  line-height: 1.6;
+}
+
+.steps li::marker {
+  color: var(--muted);
+}
+
 @media (max-width: 720px) {
   .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recommend-list {
     grid-template-columns: 1fr;
   }
 }
@@ -498,6 +727,14 @@ button.ghost {
     --accent-weak: #3d1f1d;
     /* A lighter accent: #b91c1c on this background is under 3:1 even for large text. */
     --accent: #f87171;
+  }
+
+  .recipe {
+    background: rgba(255, 190, 140, 0.05);
+  }
+
+  .about-notes {
+    background: rgba(255, 220, 190, 0.03);
   }
 
   .danger-button {

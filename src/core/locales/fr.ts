@@ -79,6 +79,61 @@ export const fr: Messages = {
     'Pomodoro® est une marque déposée de Francesco Cirillo. Gazpacho n’est ni affilié, ni approuvé, ni sponsorisé par Francesco Cirillo.',
   versionLine: 'Version {v} · Licence MIT · github.com/tan-yang/gazpacho',
 
+  authorZoneTitle: 'Mot de l’auteur, liens et une recette',
+  devNoteTitle: 'Un mot de l’auteur',
+  devNoteIntro:
+    'Je développe Gazpacho sur mon temps libre, donc ça avance lentement et il en fait peu. Ce peu est voulu.',
+  devNotePrivacy:
+    'Pas de compte, pas de publicité, pas de traçage. Je ne sais ni combien de fois vous l’utilisez ni quels jours vous vous êtes concentré. L’historique reste dans votre navigateur, et vous pouvez l’exporter pour l’emporter.',
+  devNoteFeatures:
+    'Certaines choses, je ne compte pas les faire : séries de jours, badges, classements. Ils poussent souvent à regarder les chiffres plutôt qu’à finir le travail.',
+  devNotePermissions:
+    'Les autorisations demandées sont expliquées plus haut. L’extension ne lit ni vos onglets ni votre historique de navigation.',
+  devNoteSupport:
+    'Si ça vous a aidé à décrocher un peu moins souvent, vous pouvez m’offrir un café',
+  recommendTitle: 'Aussi sur mon étagère',
+  tradingClockDesc:
+    'Une horloge pour le marché : elle indique si chaque bourse est ouverte en ce moment.',
+  perritoDesc:
+    'Un gardien du temps d’écran avec un chiot. Un petit chien vous tient compagnie pendant que vous naviguez et vous rappelle doucement de faire une pause.',
+
+  recipeTitle: 'La recette du gazpacho',
+  recipeIntro:
+    'Le gazpacho est une soupe froide d’Andalousie, en Espagne, qu’on apprécie surtout en été. La préparation est simple. L’essentiel, ce sont des tomates bien mûres.',
+  recipeIngredients: 'Ingrédients',
+  recipeServes: 'Pour 4 personnes',
+  ingredientTomatoes: 'Tomates bien mûres',
+  ingredientCucumber: 'Concombre',
+  ingredientPepper: 'Poivron rouge',
+  ingredientGarlic: 'Ail',
+  ingredientBread: 'Pain de la veille, sans croûte',
+  ingredientOil: 'Huile d’olive vierge extra',
+  ingredientVinegar: 'Vinaigre de Xérès',
+  ingredientSalt: 'Sel',
+  amountToTaste: 'selon le goût',
+  amountVinegar: '2 c. à soupe',
+  ingredientWater: 'Eau glacée, pour ajuster la consistance',
+  recipeToppings:
+    'Pour servir, si vous voulez : tomate, concombre et poivron en dés, croûtons, œuf dur haché, un filet d’huile d’olive.',
+  recipeSteps: 'Préparation',
+  stepTomatoes:
+    'Faites une croix sur les tomates, blanchissez-les 30 secondes dans l’eau bouillante puis rafraîchissez-les. Pelez-les, épépinez-les et coupez-les.',
+  stepVegetables:
+    'Pelez le concombre et coupez-le. Épépinez le poivron et coupez-le. Pelez l’ail.',
+  stepBread:
+    'Coupez le pain en morceaux, faites-le tremper dans l’eau jusqu’à ce qu’il ramollisse, puis pressez-le.',
+  stepBlend:
+    'Mettez la tomate, le concombre, le poivron, l’ail et le pain dans le mixeur avec le sel et le vinaigre. Mixez d’abord à petite vitesse.',
+  stepOil:
+    'Ajoutez l’huile d’olive peu à peu et continuez à mixer jusqu’à ce que la soupe soit lisse et de couleur uniforme.',
+  stepAdjust:
+    'Ajoutez de l’eau glacée jusqu’à la consistance voulue. Pour une texture plus fine, passez la soupe au chinois.',
+  stepSeason: 'Goûtez et ajustez le sel et le vinaigre.',
+  stepChill:
+    'Laissez au réfrigérateur au moins 2 heures. La soupe doit être bien froide au moment de la manger.',
+  stepServe:
+    'Servez les garnitures dans de petits bols pour que chacun se serve à table.',
+
   notifyFocusDone: 'Session de concentration terminée',
   notifyBreakOver: 'Pause terminée',
   notifyBreakNext: 'C’est l’heure d’une pause courte.',

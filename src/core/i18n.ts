@@ -162,6 +162,44 @@ export interface Messages {
   trademark: string;
   versionLine: string; // "Version {v} · MIT licensed · github.com/tan-yang/gazpacho"
 
+  // about: notes and the gazpacho recipe, inside the second danger zone
+  authorZoneTitle: string;
+  devNoteTitle: string;
+  devNoteIntro: string;
+  devNotePrivacy: string;
+  devNoteFeatures: string;
+  devNotePermissions: string;
+  devNoteSupport: string;
+  recommendTitle: string;
+  tradingClockDesc: string;
+  perritoDesc: string;
+  recipeTitle: string;
+  recipeIntro: string;
+  recipeIngredients: string;
+  recipeServes: string;
+  ingredientTomatoes: string;
+  ingredientCucumber: string;
+  ingredientPepper: string;
+  ingredientGarlic: string;
+  ingredientBread: string;
+  ingredientOil: string;
+  ingredientVinegar: string;
+  ingredientSalt: string;
+  amountToTaste: string;
+  amountVinegar: string;
+  ingredientWater: string;
+  recipeToppings: string;
+  recipeSteps: string;
+  stepTomatoes: string;
+  stepVegetables: string;
+  stepBread: string;
+  stepBlend: string;
+  stepOil: string;
+  stepAdjust: string;
+  stepSeason: string;
+  stepChill: string;
+  stepServe: string;
+
   // notifications
   notifyFocusDone: string;
   notifyBreakOver: string;

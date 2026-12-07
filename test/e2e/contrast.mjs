@@ -75,6 +75,12 @@ for (const scheme of ['light','dark']) {
     await cdp.send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:false},sessionId);
     await cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:scheme}]},sessionId);
     await sleep(1100);
+    // The author's note and recipe live inside a collapsed <details> by default. Open it,
+    // or its text is skipped and the block never gets a contrast check.
+    if (file === 'options.html') {
+      await cdp.send('Runtime.evaluate',{expression:`(() => { for (const d of document.querySelectorAll('.danger')) d.open = true; })()`},sessionId);
+      await sleep(200);
+    }
     const r = await cdp.send('Runtime.evaluate',{expression:script,returnByValue:true},sessionId);
     const parsed = JSON.parse(r.result.value);
     const bad = parsed.failures;

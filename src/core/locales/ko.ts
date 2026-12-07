@@ -78,6 +78,54 @@ export const ko: Messages = {
     'Pomodoro®는 Francesco Cirillo의 등록 상표입니다. Gazpacho는 Francesco Cirillo와 제휴, 보증, 후원 관계가 없습니다.',
   versionLine: '버전 {v} · MIT 라이선스 · github.com/tan-yang/gazpacho',
 
+  authorZoneTitle: '만든 사람의 말, 추천, 레시피',
+  devNoteTitle: '만든 사람의 말',
+  devNoteIntro:
+    'Gazpacho는 여가 시간에 만듭니다. 그래서 진행이 느리고 기능도 적습니다. 적은 것은 의도한 겁니다.',
+  devNotePrivacy:
+    '계정도, 광고도, 추적도 없습니다. 얼마나 썼는지, 언제 집중했는지는 저도 모릅니다. 기록은 사용자의 브라우저에만 남고, 내보내면 다른 곳으로 옮길 수 있습니다.',
+  devNoteFeatures:
+    '일부러 만들지 않는 기능도 있습니다. 연속 기록, 배지, 순위표입니다. 이런 것들은 일을 끝내기보다 숫자를 신경 쓰게 만드는 경향이 있습니다.',
+  devNotePermissions:
+    '필요한 권한은 위에 적어 두었습니다. 탭이나 방문 기록은 읽지 않습니다.',
+  devNoteSupport: '집중을 조금이라도 지켰다면, 커피 한 잔 사 주시면 기쁘겠습니다',
+  recommendTitle: '덤으로 소개',
+  tradingClockDesc: '시장을 볼 때 쓰는 시계. 각 거래소가 지금 열려 있는지 보여 줍니다.',
+  perritoDesc:
+    '강아지가 화면 시간을 봐 주는 앱. 작은 강아지가 함께 있으면서 쉴 때를 부드럽게 알려 줍니다.',
+
+  recipeTitle: 'Gazpacho 레시피',
+  recipeIntro:
+    'Gazpacho는 스페인 안달루시아의 찬 수프로, 여름에 가장 즐겨 먹습니다. 만드는 법은 간단합니다. 잘 익은 토마토가 가장 중요합니다.',
+  recipeIngredients: '재료',
+  recipeServes: '4인분',
+  ingredientTomatoes: '잘 익은 토마토',
+  ingredientCucumber: '오이',
+  ingredientPepper: '빨간 파프리카',
+  ingredientGarlic: '마늘',
+  ingredientBread: '하루 지난 빵, 가장자리 제거',
+  ingredientOil: '엑스트라 버진 올리브오일',
+  ingredientVinegar: '셰리 식초',
+  ingredientSalt: '소금',
+  amountToTaste: '적당량',
+  amountVinegar: '2큰술',
+  ingredientWater: '얼음물, 농도 조절용',
+  recipeToppings:
+    '원하면 곁들임으로: 토마토, 오이, 빨간 파프리카를 깍둑썰기하고, 빵 크루통, 삶은 달걀 다진 것, 올리브오일을 조금 더합니다.',
+  recipeSteps: '만드는 법',
+  stepTomatoes:
+    '토마토 위에 십자로 칼집을 내고 끓는 물에 30초 데친 뒤 찬물에 식힌다. 껍질과 씨를 제거하고 큼직하게 썬다.',
+  stepVegetables:
+    '오이는 껍질을 벗겨 큼직하게 썬다. 빨간 파프리카는 씨와 속을 제거하고 썬다. 마늘은 껍질을 벗긴다.',
+  stepBread: '빵을 작게 찢어 물에 불린 뒤 물기를 짠다.',
+  stepBlend:
+    '토마토, 오이, 파프리카, 마늘, 빵을 믹서에 넣고 소금과 셰리 식초를 더해 우선 낮은 속도로 간다.',
+  stepOil: '올리브오일을 천천히 넣으면서 매끄럽고 색이 고르게 될 때까지 계속 간다.',
+  stepAdjust: '얼음물을 넣어 원하는 농도로 맞춘다. 더 곱게 하고 싶으면 고운 체에 한 번 거른다.',
+  stepSeason: '맛을 보고 소금과 식초를 조절한다.',
+  stepChill: '최소 2시간 냉장고에 둔다. 충분히 차갑게 식은 뒤에 먹는다.',
+  stepServe: '곁들임은 작은 그릇에 따로 담아 식탁에서 각자 덜어 넣는다.',
+
   notifyFocusDone: '집중 완료',
   notifyBreakOver: '휴식 종료',
   notifyBreakNext: '짧은 휴식할 시간입니다.',

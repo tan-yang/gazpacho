@@ -79,6 +79,59 @@ export const ptBR: Messages = {
     'Pomodoro® é marca registrada de Francesco Cirillo. O Gazpacho não é afiliado, endossado nem patrocinado por Francesco Cirillo.',
   versionLine: 'Versão {v} · Licença MIT · github.com/tan-yang/gazpacho',
 
+  authorZoneTitle: 'Do autor, links e uma receita',
+  devNoteTitle: 'Uma nota do autor',
+  devNoteIntro:
+    'Faço o Gazpacho no meu tempo livre, então ele avança devagar e faz pouco. Fazer pouco é de propósito.',
+  devNotePrivacy:
+    'Sem conta, sem anúncios, sem rastreamento. Não sei quantas vezes você usa nem em que dias se concentrou. O histórico fica no seu navegador, e você pode exportá-lo e levar com você.',
+  devNoteFeatures:
+    'Tem coisas que não pretendo fazer: sequências, medalhas, rankings. Costumam fazer as pessoas olharem para os números em vez de terminar o trabalho.',
+  devNotePermissions:
+    'As permissões que ele pede estão explicadas acima. Ele não lê suas abas nem seu histórico de navegação.',
+  devNoteSupport: 'Se ele te ajudou a se distrair um pouco menos, fique à vontade para me pagar um café',
+  recommendTitle: 'Também na minha estante',
+  tradingClockDesc:
+    'Um relógio para o mercado: mostra se cada bolsa está aberta neste momento.',
+  perritoDesc:
+    'Um cuidador de tempo de tela com cachorrinho. Um cãozinho te faz companhia enquanto você navega e lembra com carinho de fazer uma pausa.',
+
+  recipeTitle: 'A receita do gazpacho',
+  recipeIntro:
+    'O gazpacho é uma sopa fria da Andaluzia, na Espanha, melhor no verão. O preparo é simples. O que realmente importa são tomates bem maduros.',
+  recipeIngredients: 'Ingredientes',
+  recipeServes: 'Serve 4 pessoas',
+  ingredientTomatoes: 'Tomates bem maduros',
+  ingredientCucumber: 'Pepino',
+  ingredientPepper: 'Pimentão vermelho',
+  ingredientGarlic: 'Alho',
+  ingredientBread: 'Pão de um dia, sem casca',
+  ingredientOil: 'Azeite de oliva extra virgem',
+  ingredientVinegar: 'Vinagre de Jerez',
+  ingredientSalt: 'Sal',
+  amountToTaste: 'a gosto',
+  amountVinegar: '2 colheres de sopa',
+  ingredientWater: 'Água com gelo, se quiser mais ralo',
+  recipeToppings:
+    'Para servir, se quiser: tomate, pepino e pimentão em cubinhos, croutons, ovo cozido picado e um fio de azeite.',
+  recipeSteps: 'Modo de preparo',
+  stepTomatoes:
+    'Faça um corte em cruz no topo dos tomates, escalde por 30 segundos em água fervente e passe para água fria. Retire a pele e as sementes, e pique.',
+  stepVegetables:
+    'Descasque o pepino e corte. Limpe o pimentão das sementes e do miolo, e corte. Descasque o alho.',
+  stepBread:
+    'Rasgue o pão em pedaços, deixe de molho em água até amolecer e esprema bem.',
+  stepBlend:
+    'Coloque o tomate, o pepino, o pimentão, o alho e o pão no liquidificador com o sal e o vinagre. Bata primeiro em velocidade baixa.',
+  stepOil:
+    'Acrescente o azeite aos poucos e continue batendo até a sopa ficar lisa e com a cor uniforme.',
+  stepAdjust:
+    'Adicione água com gelo até chegar à consistência que você gostar. Para uma textura mais fina, passe por uma peneira fina.',
+  stepSeason: 'Prove e ajuste o sal e o vinagre.',
+  stepChill: 'Leve à geladeira por pelo menos 2 horas. Ela deve estar bem gelada na hora de comer.',
+  stepServe:
+    'Sirva os acompanhamentos em tigelinhas, para cada um colocar o que quiser à mesa.',
+
   notifyFocusDone: 'Sessão de foco concluída',
   notifyBreakOver: 'Pausa encerrada',
   notifyBreakNext: 'Hora de uma pausa curta.',
