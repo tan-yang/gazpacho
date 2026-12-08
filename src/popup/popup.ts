@@ -110,25 +110,34 @@ function renderFrame(): void {
   renderDots(state, settings, m);
 }
 
+// One completed focus session = one tomato. The art is the #tomato-template in
+// popup.html (a copy lives in icons/tomato.svg as the master); cloning the markup keeps
+// every tomato self-contained, and fill colors come from CSS custom properties on the
+// <svg>, so dark mode just works.
+const TOMATO_MARKUP =
+  document.querySelector<HTMLTemplateElement>('#tomato-template')?.innerHTML ??
+  '';
+
 function renderDots(state: TimerState, settings: Settings, m: Messages): void {
   const count = settings.longBreakInterval;
   const done = state.doneInCycle % count;
   if (dots.childElementCount !== count) {
     dots.replaceChildren();
     for (let i = 0; i < count; i += 1) {
-      const dot = document.createElement('span');
-      dot.className = 'dot';
-      dots.append(dot);
+      const tomato = document.createElement('span');
+      tomato.className = 'dot tomato';
+      tomato.innerHTML = TOMATO_MARKUP;
+      dots.append(tomato);
     }
   }
-  // A long break means every dot in the finished cycle is filled.
+  // A long break means every tomato in the finished cycle is filled.
   const inLongBreak = state.phase === 'long';
   const filled = inLongBreak ? count : done;
   const children = Array.from(dots.children) as HTMLElement[];
-  children.forEach((dot, i) => {
-    dot.classList.toggle('done', i < filled);
+  children.forEach((tomato, i) => {
+    tomato.classList.toggle('done', i < filled);
     // Mark the session in progress, not merely the next empty slot.
-    dot.classList.toggle('current', i === filled && state.phase === 'work' && state.status === 'running');
+    tomato.classList.toggle('current', i === filled && state.phase === 'work' && state.status === 'running');
   });
   dots.setAttribute('aria-label', format(m.cycleProgress, { done, total: count }));
 }

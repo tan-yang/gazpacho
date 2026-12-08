@@ -8,6 +8,10 @@
   --long: #0f766e;
   --idle: #8a7264;
   --paused: #4b5563;
+  /* The cycle tomatoes keep their own red/green: --work flips to a break color while
+     a break phase runs, and finished tomatoes must stay red. */
+  --tomato-fruit: #b91c1c;
+  --tomato-leaf: #15803d;
   --radius: 14px;
 }
 
@@ -152,26 +156,53 @@ body {
 
 .dots {
   display: flex;
-  gap: 7px;
+  flex-wrap: wrap;
+  gap: 5px;
   justify-content: center;
-  height: 8px;
+  max-width: 272px;
+  margin: 0 auto;
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--track);
-  transition: background 160ms ease;
+  position: relative;
+  width: 13px;
+  height: 13px;
 }
 
-.dot.done {
-  background: var(--work);
+.dot svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* An unearned session is a flat silhouette in the track color. */
+.dot .t-fruit,
+.dot .t-leaf,
+.dot .t-stem {
+  fill: var(--track);
+}
+
+.dot.done .t-fruit {
+  fill: var(--tomato-fruit);
+}
+
+.dot.done .t-leaf,
+.dot.done .t-stem {
+  fill: var(--tomato-leaf);
+}
+
+/* The session in progress: a quiet halo behind the tomato, like the old dot ring but
+   centered by the browser instead of hand-tuned shadow offsets. */
+.dot.current::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.2px var(--bg), 0 0 0 2.6px var(--tomato-fruit);
 }
 
 .dot.current {
-  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px currentColor;
-  color: var(--work);
+  z-index: 1;
 }
 
 .controls {
@@ -293,6 +324,9 @@ body {
   --work: var(--long);
 }
 
+/* The tomato colors are deliberately NOT rebound per phase: a finished tomato is red
+   no matter which phase is running. */
+
 @media (prefers-reduced-motion: reduce) {
   .dial-progress,
   .control,
@@ -313,6 +347,8 @@ body {
     --work: #f87171;
     --short: #4ade80;
     --long: #2dd4bf;
+    --tomato-fruit: #f87171;
+    --tomato-leaf: #4ade80;
   }
 
   .brand {
