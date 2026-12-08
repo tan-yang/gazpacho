@@ -12,6 +12,7 @@
      a break phase runs, and finished tomatoes must stay red. */
   --tomato-fruit: #b91c1c;
   --tomato-leaf: #15803d;
+  --tomato-leaf-dark: #166534;
   --radius: 14px;
 }
 
@@ -165,8 +166,8 @@ body {
 
 .dot {
   position: relative;
-  width: 13px;
-  height: 13px;
+  width: 16px;
+  height: 16px;
 }
 
 .dot svg {
@@ -178,7 +179,7 @@ body {
 /* An unearned session is a flat silhouette in the track color. */
 .dot .t-fruit,
 .dot .t-leaf,
-.dot .t-stem {
+.dot .t-leaf-dark {
   fill: var(--track);
 }
 
@@ -186,9 +187,12 @@ body {
   fill: var(--tomato-fruit);
 }
 
-.dot.done .t-leaf,
-.dot.done .t-stem {
+.dot.done .t-leaf {
   fill: var(--tomato-leaf);
+}
+
+.dot.done .t-leaf-dark {
+  fill: var(--tomato-leaf-dark);
 }
 
 /* The session in progress: a quiet halo behind the tomato, like the old dot ring but
@@ -349,6 +353,7 @@ body {
     --long: #2dd4bf;
     --tomato-fruit: #f87171;
     --tomato-leaf: #4ade80;
+    --tomato-leaf-dark: #22c55e;
   }
 
   .brand {
