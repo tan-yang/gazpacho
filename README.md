@@ -5,6 +5,10 @@
 A free Pomodoro timer for Chrome. No account, no ads, no tracking, no paywall — history and
 statistics are free, forever.
 
+**v1.0.0 is live on the [Chrome Web Store](https://chromewebstore.google.com/detail/gazpacho-%E2%80%94-pomodoro-timer/)**
+(published 2026-12-08). Releases are tagged (`v1.0.0`); the store package is built with
+`npm run zip`.
+
 ## What it does
 
 - **25/5/15 cycles, fully customizable.** Focus, short break and long break lengths are
