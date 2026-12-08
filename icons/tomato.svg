@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <!-- Gazpacho's tomato, drawn for this project (same art as the popup's #tomato-template).
+       Fills come from CSS custom properties: --tomato-fruit / --tomato-leaf, falling back
+       to the track color for the "not yet earned" silhouette. -->
+  <g>
+    <path class="t-stem" d="M11.4 4.6c.2-1.5-.3-2.6-1-3.4 1.7.4 2.6 1.6 2.7 3.3-.6 0-1.2.1-1.7.1z"/>
+    <g class="t-leaf">
+      <path d="M12 4.6C10.5 2.9 8.6 2.6 7.2 3.4c.3 1.4 2 2.4 4.3 2.6z"/>
+      <path d="M12 4.6c1.5-1.7 3.4-2 4.8-1.2-.3 1.4-2 2.4-4.3 2.6z"/>
+      <path d="M12 4.9C10.7 3 8.7 1.9 6.9 2.1 6.8 3.6 8.6 5 11.6 5.3z"/>
+      <path d="M12 4.9c1.3-1.9 3.3-3 5.1-2.8.1 1.5-1.7 2.9-4.7 3.2z"/>
+    </g>
+    <path class="t-fruit" d="M12 5.5c-3.5 0-6.6 2.7-6.6 6.7 0 4.3 3.3 7.6 6.6 7.6s6.6-3.3 6.6-7.6c0-4-3.1-6.7-6.6-6.7z"/>
+  </g>
+</svg>
