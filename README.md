@@ -6,9 +6,12 @@ A free Pomodoro timer for Chrome. No account, no ads, no tracking, no paywall â€
 statistics are free, forever.
 
 **v1.0.0 is live on the [Chrome Web Store](https://chromewebstore.google.com/detail/gazpacho-%E2%80%94-pomodoro-timer/djicoaflhneaiongpgdihpcnegbhffjb)**
-(published 2026-12-08). **v1.1.0 is built, tagged and waiting to be uploaded**; its one new
-feature is the tomato cycle markers described below. Releases are tagged (`v1.0.0`,
-`v1.1.0`); the store package is built with `npm run zip`.
+(published 2026-12-08).
+
+**v1.1.0 is submitted to the [Chrome Web Store](https://chromewebstore.google.com/detail/gazpacho-%E2%80%94-pomodoro-timer/djicoaflhneaiongpgdihpcnegbhffjb) and awaiting review**
+(submitted 2026-12-10). Its new features are the tomato cycle markers and Italian and
+Vietnamese support, described below. Releases are tagged (`v1.0.0`, `v1.1.0`); the store
+package is built with `npm run zip`.
 
 ## What it does
 
