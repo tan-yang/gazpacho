@@ -49,7 +49,7 @@ Gazpacho is a free Pomodoro timer for Chrome. No account, no ads, no tracking, a
 • Pause and resume work the way you expect. A paused timer never jumps to zero, and it never counts a session you did not finish.
 • Tick sound and chimes are generated in the browser, so there are no audio files to download.
 • History and statistics stay on your device. Export them to CSV or JSON whenever you like.
-• Ten interface languages, and you pick one yourself: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil), Français, Deutsch, Русский.
+• Twelve interface languages, and you pick one yourself: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil), Français, Deutsch, Русский, Italiano, Tiếng Việt.
 • Dark mode follows your system theme.
 • Keyboard shortcuts for start/pause, reset and skip.
 • Settings sync across your Chrome installs through your own Google account. No server of ours is involved, and your history never syncs.
@@ -69,7 +69,7 @@ If it helps you lose focus a few times fewer, there is a tip jar on the About pa
 Open source (MIT): https://github.com/tan-yang/gazpacho
 ```
 
-The description is 1990 characters against the 16000 limit, so there is room to grow later.
+The description is 2203 characters against the 16000 limit, so there is room to grow later.
 The section on what it refuses to build is deliberate: it is the one paragraph a competing
 timer could not copy, and it is the same promise the options page makes.
 
@@ -82,7 +82,7 @@ timer could not copy, and it is the same promise the options page makes.
 `English (United States)` in the dashboard's primary language field.
 
 The extension localizes its item name and short description through `_locales/`, which is
-what makes the store's language dropdown offer the other nine locales. The in-app interface
+what makes the store's language dropdown offer the other eleven locales. The in-app interface
 language is a separate system; the two deliberately share no strings.
 
 - **Item name** comes from `_locales/<lang>/messages.json` (`appName`) via
@@ -140,7 +140,7 @@ Gazpacho 是 Chrome 上的免费番茄钟。不要注册，没有广告，不埋
 
 历史和统计都留在你自己的电脑上，想导出成 CSV 或 JSON，随时可以。
 
-界面支持十种语言，语言由你自己挑：English、简体中文、繁體中文、日本語、한국어、Español、Português (Brasil)、Français、Deutsch、Русский。
+界面支持十二种语言，语言由你自己挑：English、简体中文、繁體中文、日本語、한국어、Español、Português (Brasil)、Français、Deutsch、Русский、Italiano、Tiếng Việt。
 
 深色模式跟随系统。
 
@@ -200,7 +200,7 @@ Gazpacho 是 Chrome 上的免費番茄鐘。不用註冊，沒有廣告，不追
 
 歷史和統計都留在你自己的電腦上，想匯出成 CSV 或 JSON，隨時可以。
 
-介面支援十種語言，語言由你自己挑：English、简体中文、繁體中文、日本語、한국어、Español、Português (Brasil)、Français、Deutsch、Русский。
+介面支援十二種語言，語言由你自己挑：English、简体中文、繁體中文、日本語、한국어、Español、Português (Brasil)、Français、Deutsch、Русский、Italiano、Tiếng Việt。
 
 深色模式跟隨系統。
 
@@ -260,7 +260,7 @@ Gazpacho は Chrome 用の無料ポモドーロタイマーです。登録も、
 
 履歴と統計はあなたの端末にだけ残ります。CSV や JSON への書き出しはいつでもできます。
 
-UI は 10 言語。選ぶのはあなたです：English、简体中文、繁體中文、日本語、한국어、Español、Português (Brasil)、Français、Deutsch、Русский。
+UI は 12 言語。選ぶのはあなたです：English、简体中文、繁體中文、日本語、한국어、Español、Português (Brasil)、Français、Deutsch、Русский、Italiano、Tiếng Việt。
 
 ダークモードはシステムの設定に従います。
 
@@ -320,7 +320,7 @@ Gazpacho는 Chrome용 무료 뽀모도로 타이머입니다. 가입도, 광고�
 
 기록과 통계는 당신의 기기에만 남습니다. CSV나 JSON으로는 언제든 내보낼 수 있습니다.
 
-UI는 10개 언어를 지원하고, 고르는 건 당신입니다: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil), Français, Deutsch, Русский.
+UI는 12개 언어를 지원하고, 고르는 건 당신입니다: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil), Français, Deutsch, Русский, Italiano, Tiếng Việt.
 
 다크 모드는 시스템 설정을 따릅니다.
 
@@ -380,7 +380,7 @@ El tic tac y la campanilla se generan en el navegador, así que no hay archivos 
 
 El historial y las estadísticas se quedan en tu equipo. Puedes exportarlos a CSV o JSON cuando quieras.
 
-Diez idiomas de interfaz, y eliges tú: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil), Français, Deutsch, Русский.
+Doce idiomas de interfaz, y eliges tú: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil), Français, Deutsch, Русский, Italiano, Tiếng Việt.
 
 El modo oscuro sigue el tema del sistema.
 
@@ -440,7 +440,7 @@ O tique-taque e o sino são gerados no navegador, então não há arquivo de áu
 
 O histórico e as estatísticas ficam no seu aparelho. Você exporta para CSV ou JSON quando quiser.
 
-Dez idiomas de interface, e quem escolhe é você: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil), Français, Deutsch, Русский.
+Doze idiomas de interface, e quem escolhe é você: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil), Français, Deutsch, Русский, Italiano, Tiếng Việt.
 
 O modo escuro acompanha o tema do sistema.
 
@@ -500,7 +500,7 @@ Le tic-tac et le carillon sont générés par le navigateur : aucun fichier audi
 
 L’historique et les statistiques restent sur votre appareil. Vous les exportez en CSV ou en JSON quand vous voulez.
 
-Dix langues d’interface, et c’est vous qui choisissez : English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil), Français, Deutsch, Русский.
+Douze langues d’interface, et c’est vous qui choisissez : English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil), Français, Deutsch, Русский, Italiano, Tiếng Việt.
 
 Le mode sombre suit le thème du système.
 
@@ -560,7 +560,7 @@ Tickgeräusch und Klang erzeugt der Browser selbst. Es gibt also keine Audiodate
 
 Verlauf und Statistik bleiben auf deinem Gerät. Du kannst sie jederzeit als CSV oder JSON exportieren.
 
-Zehn Sprachen für die Oberfläche, und du wählst aus: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil), Français, Deutsch, Русский.
+Zwölf Sprachen für die Oberfläche, und du wählst aus: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil), Français, Deutsch, Русский, Italiano, Tiếng Việt.
 
 Der Dunkelmodus folgt dem Systemdesign.
 
@@ -620,7 +620,7 @@ Gazpacho — бесплатный таймер Помодоро для Chrome. �
 
 История и статистика остаются на вашем устройстве. Экспорт в CSV или JSON доступен в любой момент.
 
-Десять языков интерфейса, и выбираете вы: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil), Français, Deutsch, Русский.
+Двенадцать языков интерфейса, и выбираете вы: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil), Français, Deutsch, Русский, Italiano, Tiếng Việt.
 
 Тёмная тема следует настройке системы.
 
@@ -645,6 +645,126 @@ offscreen, чтобы воспроизводить тиканье и звоно�
 Если он поможет вам отвлекаться чуть реже, на странице «О программе» есть банка для чаевых. Это по желанию. Приложение работает одинаково в любом случае.
 
 Открытый исходный код (MIT): https://github.com/tan-yang/gazpacho
+```
+
+### Italiano
+
+Name:
+
+```
+Gazpacho — Timer Pomodoro
+```
+
+Short description:
+
+```
+Timer Pomodoro gratuito, senza account e senza pubblicità. Conto alla rovescia nella barra, cronologia sul tuo dispositivo.
+```
+
+Detailed description:
+
+```
+Marinara è una salsa di pomodoro. Gazpacho è una zuppa fredda di pomodoro. Lo stesso pomodoro, servito freddo.
+
+Gazpacho è un timer Pomodoro gratuito per Chrome. Niente account, niente pubblicità, niente tracciamento e nessun paywall: cronologia e statistiche sono gratuite, per sempre.
+
+Di serie i cicli sono 25/5/15 e puoi cambiare ciascun valore. Concentrazione, pausa breve e pausa lunga vanno da 1 a 1440 minuti, e decidi tu quante sessioni di concentrazione precedono una pausa lunga.
+
+Il conto alla rovescia sta nel badge della barra degli strumenti. Sai dove sei senza aprire nulla.
+
+Nel popup ogni sessione di concentrazione del ciclo è un piccolo pomodoro: quelli finiti si riempiono di rosso, quelli ancora da fare restano una sagoma piatta, e la sessione in corso ha un alone.
+
+Pausa e ripresa funzionano come ti aspetti. Un timer in pausa non salta a zero e non conta come completata una sessione che non hai finito.
+
+Ticchettio e segnale sono generati dal browser: non c'è nessun file audio da scaricare.
+
+Cronologia e statistiche restano sul tuo dispositivo. Le esporti in CSV o JSON quando vuoi.
+
+Dodici lingue per l'interfaccia, e le scegli tu: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil), Français, Deutsch, Русский, Italiano, Tiếng Việt.
+
+Il tema scuro segue il sistema.
+
+Scorciatoie da tastiera per avviare o mettere in pausa, azzerare e saltare una fase.
+
+Le impostazioni si sincronizzano tra le tue installazioni di Chrome tramite il tuo account Google. Nessun nostro server è coinvolto e la cronologia non si sincronizza mai.
+
+Permessi, e a cosa serve ciascuno:
+
+alarms, perché una fase finisca in orario anche dopo che Chrome ha sospeso l'estensione
+
+storage, per le tue impostazioni e la cronologia sul tuo dispositivo
+
+notifications, per dirti quando una sessione è finita
+
+offscreen, per riprodurre ticchettio e segnale, che in Manifest V3 richiede un documento nascosto
+
+È tutta la lista. Gazpacho non legge le tue schede né la cronologia di navigazione, e non carica nulla online.
+
+Alcune cose non le fa: serie di giorni, badge, classifiche. Tendono a far guardare i numeri invece di finire il lavoro. Questo è un timer, non una pagella.
+
+Se ti aiuta a distrarti qualche volta in meno, nella pagina Informazioni c'è un barattolo per le mance. È facoltativo: senza, l'app funziona uguale.
+
+Open source (MIT): https://github.com/tan-yang/gazpacho
+```
+
+### Tiếng Việt
+
+Name:
+
+```
+Gazpacho — Đồng hồ Pomodoro
+```
+
+Short description:
+
+```
+Đồng hồ Pomodoro miễn phí, không tài khoản, không quảng cáo. Đếm ngược trên thanh công cụ, lịch sử trên máy bạn.
+```
+
+Detailed description:
+
+```
+Marinara là nước sốt cà chua. Gazpacho là món súp cà chua lạnh. Cùng một quả cà chua, ăn lạnh.
+
+Gazpacho là đồng hồ Pomodoro miễn phí cho Chrome. Không tài khoản, không quảng cáo, không theo dõi và không có tường phí: lịch sử và thống kê miễn phí mãi mãi.
+
+Mặc định chu kỳ là 25/5/15 và bạn có thể đổi từng mục. Tập trung, nghỉ ngắn và nghỉ dài từ 1 đến 1440 phút, và bạn quyết định bao nhiêu phiên tập trung trước một lần nghỉ dài.
+
+Đồng hồ đếm ngược nằm ngay trên biểu tượng thanh công cụ. Bạn biết mình đang ở đâu mà không cần mở gì.
+
+Trong popup, mỗi phiên tập trung của chu kỳ là một quả cà chua nhỏ: quả đã xong tô đỏ, quả chưa tới vẫn là bóng phẳng, và phiên đang chạy có một vòng sáng quanh nó.
+
+Tạm dừng và tiếp tục hoạt động đúng như bạn mong đợi. Đồng hồ đang tạm dừng không nhảy về 0 và không tính là hoàn thành một phiên bạn chưa làm xong.
+
+Tiếng tích tắc và chuông báo do trình duyệt tự tạo, nên không có tệp âm thanh nào phải tải về.
+
+Lịch sử và thống kê nằm trên máy của bạn. Xuất ra CSV hoặc JSON bất cứ lúc nào.
+
+Mười hai ngôn ngữ giao diện, và bạn tự chọn: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil), Français, Deutsch, Русский, Italiano, Tiếng Việt.
+
+Chế độ tối theo hệ thống.
+
+Phím tắt để bắt đầu/tạm dừng, đặt lại và bỏ qua giai đoạn.
+
+Cài đặt được đồng bộ giữa các bản Chrome qua tài khoản Google của chính bạn. Không có máy chủ nào của chúng tôi tham gia, và lịch sử không bao giờ được đồng bộ.
+
+Các quyền và công dụng của từng quyền:
+
+alarms, để một giai đoạn vẫn kết thúc đúng giờ sau khi Chrome tạm ngưng tiện ích
+
+storage, cho cài đặt và lịch sử trên máy của bạn
+
+notifications, để báo khi một phiên kết thúc
+
+offscreen, để phát tiếng tích tắc và chuông, việc mà Manifest V3 cần một trang ẩn
+
+Chỉ có vậy. Gazpacho không đọc thẻ hay lịch sử duyệt web của bạn, và không tải gì lên mạng.
+
+Có những thứ nó không làm: chuỗi ngày liên tiếp, huy hiệu, bảng xếp hạng. Những thứ đó khiến người ta nhìn vào con số thay vì hoàn thành công việc. Đây là đồng hồ, không phải bảng điểm.
+
+Nếu nó giúp bạn ít mất tập trung hơn vài lần, trang Giới thiệu có một hũ tip. Hoàn toàn tự nguyện: có hay không, ứng dụng vẫn như nhau.
+
+Mã nguồn mở (MIT): https://github.com/tan-yang/gazpacho
 ```
 
 ## Keywords / search terms

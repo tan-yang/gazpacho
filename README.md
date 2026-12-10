@@ -36,10 +36,11 @@ feature is the tomato cycle markers described below. Releases are tagged (`v1.0.
 - **Optional auto-start** of the next phase (off by default).
 - **Settings sync** through `chrome.storage.sync` on your own Google account. History stays
   local and is never synced.
-- **Ten languages**, picked from a menu in the options page rather than forced to follow
+- **Twelve languages**, picked from a menu in the options page rather than forced to follow
   your browser: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português (Brasil),
-  Français, Deutsch, Русский. The choice syncs with your settings. The item name and short
-  description are also localized through `_locales/`, so the Chrome Web Store lists all ten.
+  Français, Deutsch, Русский, Italiano, Tiếng Việt. The choice syncs with your settings. The
+  item name and short description are also localized through `_locales/`, so the Chrome Web
+  Store lists all twelve.
 
 ## Permissions, and why each one exists
 

@@ -11,6 +11,8 @@ import { fr } from './locales/fr.js';
 import { de } from './locales/de.js';
 import { ptBR } from './locales/pt_BR.js';
 import { ru } from './locales/ru.js';
+import { it } from './locales/it.js';
+import { vi } from './locales/vi.js';
 import type { Lang } from './i18n.js';
 
 export const MESSAGES: Record<Lang, Messages> = {
@@ -24,6 +26,8 @@ export const MESSAGES: Record<Lang, Messages> = {
   de,
   pt_BR: ptBR,
   ru,
+  it,
+  vi,
 };
 
 /** Messages for a language, with English as the safety net for anything missing. */

@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "Gazpacho — Đồng hồ Pomodoro",
+    "description": "Extension name shown in the Chrome Web Store and the extensions page"
+  },
+  "appDescription": {
+    "message": "Đồng hồ Pomodoro miễn phí, không tài khoản, không quảng cáo. Đếm ngược trên thanh công cụ, lịch sử trên máy bạn.",
+    "description": "Short description shown in the Chrome Web Store"
+  }
+}

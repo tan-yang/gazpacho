@@ -254,7 +254,7 @@ try {
   console.log('history card clip:', JSON.stringify(clip));
 
   // The settings block (header + intervals + sound cards): the listing claims custom
-  // intervals and ten UI languages, so the screenshots need to actually show them.
+  // intervals and twelve UI languages, so the screenshots need to actually show them.
   const settingsClip = JSON.parse(
     await ev(
       options.sessionId,

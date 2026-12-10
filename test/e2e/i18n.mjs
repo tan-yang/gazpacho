@@ -1,7 +1,7 @@
 /**
  * Internationalization harness.
  *
- * Drives the real options page: verifies the language picker offers ten languages, that
+ * Drives the real options page: verifies the language picker offers twelve languages, that
  * switching re-renders the page (including the strings JS builds), that the choice is
  * persisted, and that the popup follows the same language.
  *
@@ -47,7 +47,7 @@ check('initial heading matches the detected language',
   await text('#settings-title'));
 
 const langCount = await ev(opts, `document.querySelectorAll('#lang option').length`);
-check('ten languages offered', langCount === 10, String(langCount));
+check('twelve languages offered', langCount === 12, String(langCount));
 
 // switch to Chinese
 await ev(opts, `(() => { const el = document.getElementById('lang'); el.value='zh_CN'; el.dispatchEvent(new Event('change',{bubbles:true})); })()`);
@@ -77,6 +77,25 @@ await ev(opts, `(() => { const el=document.getElementById('lang'); el.value='pt_
 await sleep(900);
 check('Portuguese heading applied', (await text('#settings-title')) === 'Intervalos', await text('#settings-title'));
 
+// Italian: added in 1.1.0. Heading and a field label, so both the static chrome and the
+// JS-rendered text are covered.
+await ev(opts, `(() => { const el=document.getElementById('lang'); el.value='it'; el.dispatchEvent(new Event('change',{bubbles:true})); })()`);
+await sleep(900);
+check('Italian heading applied', (await text('#settings-title')) === 'Intervalli', await text('#settings-title'));
+check('Italian focus label applied',
+  (await text('label[for=workMinutes]')) === 'Durata della concentrazione',
+  await text('label[for=workMinutes]'));
+
+// Vietnamese: also new in 1.1.0.
+await ev(opts, `(() => { const el=document.getElementById('lang'); el.value='vi'; el.dispatchEvent(new Event('change',{bubbles:true})); })()`);
+await sleep(900);
+check('Vietnamese heading applied', (await text('#settings-title')) === 'Khoảng thời gian', await text('#settings-title'));
+check('Vietnamese focus label applied',
+  (await text('label[for=workMinutes]')) === 'Thời lượng tập trung',
+  await text('label[for=workMinutes]'));
+
+await ev(opts, `(() => { const el=document.getElementById('lang'); el.value='zh_CN'; el.dispatchEvent(new Event('change',{bubbles:true})); })()`);
+await sleep(900);
 await writeFile('/tmp/opencode/i18n-zh.png', Buffer.from((await cdp.send('Page.captureScreenshot',{format:'png'},opts)).data,'base64'));
 child.kill(); await rm(profile,{recursive:true,force:true}).catch(()=>{});
 const failed=results.filter(r=>!r.ok);

@@ -140,7 +140,7 @@ const shots = [
     y: 170,
     kicker: 'CUSTOMIZE',
     title: ['Your intervals.', 'Your language.'],
-    body: ['1-1440 minutes per phase, 1-24 sessions per cycle.', 'Ten UI languages, picked by you.'],
+    body: ['1-1440 minutes per phase, 1-24 sessions per cycle.', 'Twelve UI languages, picked by you.'],
   },
   {
     out: '3-history.png',

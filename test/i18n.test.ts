@@ -74,6 +74,8 @@ describe('detectLang', () => {
     expect(detectLang('fr-FR')).toBe('fr');
     expect(detectLang('de-AT')).toBe('de');
     expect(detectLang('ru-RU')).toBe('ru');
+    expect(detectLang('it-IT')).toBe('it');
+    expect(detectLang('vi-VN')).toBe('vi');
   });
 
   it('falls back to English for unsupported languages', () => {

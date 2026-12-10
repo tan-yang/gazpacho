@@ -20,7 +20,9 @@ export type Lang =
   | 'fr'
   | 'de'
   | 'pt_BR'
-  | 'ru';
+  | 'ru'
+  | 'it'
+  | 'vi';
 
 /** Language picker order: English first, then by number of speakers we expect. */
 export const LANGS: readonly Lang[] = [
@@ -34,6 +36,8 @@ export const LANGS: readonly Lang[] = [
   'fr',
   'de',
   'ru',
+  'it',
+  'vi',
 ];
 
 /** Native names, so the picker is readable no matter what language the UI is in. */
@@ -48,6 +52,8 @@ export const LANG_NAMES: Record<Lang, string> = {
   fr: 'Français',
   de: 'Deutsch',
   ru: 'Русский',
+  it: 'Italiano',
+  vi: 'Tiếng Việt',
 };
 
 /** BCP 47 tags for Intl (dates, plurals). */
@@ -62,6 +68,8 @@ export const LANG_TAGS: Record<Lang, string> = {
   fr: 'fr-FR',
   de: 'de-DE',
   ru: 'ru-RU',
+  it: 'it-IT',
+  vi: 'vi-VN',
 };
 
 export function isLang(value: unknown): value is Lang {
