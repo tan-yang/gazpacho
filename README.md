@@ -6,14 +6,18 @@ A free Pomodoro timer for Chrome. No account, no ads, no tracking, no paywall â€
 statistics are free, forever.
 
 **v1.0.0 is live on the [Chrome Web Store](https://chromewebstore.google.com/detail/gazpacho-%E2%80%94-pomodoro-timer/djicoaflhneaiongpgdihpcnegbhffjb)**
-(published 2026-12-08). Releases are tagged (`v1.0.0`); the store package is built with
-`npm run zip`.
+(published 2026-12-08). **v1.1.0 is built, tagged and waiting to be uploaded**; its one new
+feature is the tomato cycle markers described below. Releases are tagged (`v1.0.0`,
+`v1.1.0`); the store package is built with `npm run zip`.
 
 ## What it does
 
 - **25/5/15 cycles, fully customizable.** Focus, short break and long break lengths are
   each adjustable from 1 to 1440 minutes, and you choose how many focus sessions come
   before a long break (1â€“24). Nothing here is behind a paywall.
+- **Cycle markers you can read at a glance.** Every focus session in the current cycle is a
+  small tomato in the popup. Finished ones fill in red, the ones still ahead stay a flat
+  silhouette, and the session in progress carries a halo. A long break fills the row.
 - **Countdown in the toolbar badge**, so you can see where you are without opening anything.
   It shows minutes while there is a minute left, then counts seconds in the final minute,
   and always fits the four-character badge.
@@ -168,6 +172,7 @@ test/           vitest suites, including a fake chrome and runner integration te
 scripts/        build, package guard, spec audit, zip
 tools/          icon generator, store-asset capture, screenshots, promo tile
 store/          listing copy, screenshots, promo tile (not shipped in the package)
+icons/tomato.svg master artwork for the popup's cycle tomatoes
 icons/apps/     icons for the two extensions recommended in the About card
 ```
 

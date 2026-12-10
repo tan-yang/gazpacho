@@ -45,6 +45,7 @@ Gazpacho is a free Pomodoro timer for Chrome. No account, no ads, no tracking, a
 
 • 25/5/15 cycles by default, and you can change any of them. Focus, short break and long break go from 1 to 1440 minutes, and you decide how many focus sessions come before a long break.
 • The countdown sits in the toolbar badge. You can see where you are without opening anything.
+• Each focus session in the current cycle is a little tomato in the popup: finished ones fill in red, the ones still ahead stay a flat silhouette, and the session in progress gets a halo.
 • Pause and resume work the way you expect. A paused timer never jumps to zero, and it never counts a session you did not finish.
 • Tick sound and chimes are generated in the browser, so there are no audio files to download.
 • History and statistics stay on your device. Export them to CSV or JSON whenever you like.
@@ -131,6 +132,8 @@ Gazpacho 是 Chrome 上的免费番茄钟。不要注册，没有广告，不埋
 
 倒计时直接显示在工具栏的图标上。不用打开任何窗口，就知道还剩多久。
 
+弹窗里当前循环的每个专注时段都是一颗小番茄：做完一颗就填满红色，正在做的那颗带一圈光晕。
+
 暂停和继续是真的能用。暂停中的计时器不会突然归零，也不会把没做完的那一轮算成完成。
 
 滴答声和提示音是浏览器现合成的，所以不必下载任何音频文件。
@@ -188,6 +191,8 @@ Gazpacho 是 Chrome 上的免費番茄鐘。不用註冊，沒有廣告，不追
 預設 25/5/15 的循環，每一項都能改。專注、短休息、長休息都可以設成 1 到 1440 分鐘，幾個專注之後進入長休息也由你決定。
 
 倒數直接顯示在工具列的圖示上，不必開啟任何視窗，就知道還剩多久。
+
+彈窗裡目前循環的每個專注時段都是一顆小番茄：做完一顆就填滿紅色，正在做的那顆帶一圈光暈。
 
 暫停和繼續真的能用。暫停中的計時器不會突然歸零，也不會把沒做完的那一輪算成完成。
 
@@ -247,6 +252,8 @@ Gazpacho は Chrome 用の無料ポモドーロタイマーです。登録も、
 
 残り時間はツールバーのバッジに出ます。何も開かなくても、今どこにいるか分かります。
 
+ポップアップでは、今のサイクルの集中セッションが小さなトマトで並びます。終えた分から赤く塗られ、進行中のものには光の輪が付きます。
+
 一時停止と再開はちゃんと動きます。止めている間にゼロへ飛ぶことも、やり切っていない回を完了として数えることもありません。
 
 秒針音とチャイムはブラウザが合成します。音声ファイルのダウンロードはありません。
@@ -304,6 +311,8 @@ Gazpacho는 Chrome용 무료 뽀모도로 타이머입니다. 가입도, 광고�
 기본값은 25/5/15 주기이고, 셋 다 바꿀 수 있습니다. 집중, 짧은 휴식, 긴 휴식은 각각 1~1440분으로 설정할 수 있고, 집중 몇 번 뒤에 긴 휴식을 둘지도 직접 정합니다.
 
 남은 시간은 툴바 배지에 표시됩니다. 아무것도 열지 않아도 지금 어디쯤인지 알 수 있습니다.
+
+팝업에서 지금 사이클의 집중 세션은 작은 토마토로 표시됩니다. 끝낸 만큼 빨갛게 채워지고, 진행 중인 토마토에는 테두리 빛이 생깁니다.
 
 일시정지와 재개는 제대로 동작합니다. 멈춰 둔 타이머가 갑자기 0으로 튀지도, 끝내지 않은 회차를 완료로 세지도 않습니다.
 
@@ -363,6 +372,8 @@ Por defecto usa ciclos de 25/5/15, y puedes cambiar cualquiera de ellos. La conc
 
 La cuenta atrás se queda en el icono de la barra de herramientas. Sabes por dónde vas sin abrir nada.
 
+En el popup, cada sesión de concentración del ciclo es un tomatito: los terminados se rellenan de rojo, los que aún quedan siguen en silueta, y el que está en curso lleva un halo.
+
 La pausa y la reanudación funcionan como esperas. Un temporizador en pausa no salta a cero ni cuenta como terminada una sesión que no acabaste.
 
 El tic tac y la campanilla se generan en el navegador, así que no hay archivos de audio que descargar.
@@ -420,6 +431,8 @@ O Gazpacho é um timer Pomodoro gratuito para o Chrome. Sem conta, sem anúncios
 Por padrão são ciclos de 25/5/15, e você pode mudar qualquer um deles. Foco, pausa curta e pausa longa vão de 1 a 1440 minutos, e você decide quantas sessões de foco vêm antes de uma pausa longa.
 
 A contagem fica no ícone da barra de ferramentas. Você vê onde está sem abrir nada.
+
+No popup, cada sessão de foco do ciclo é um tomatinho: as concluídas ficam vermelhas e cheias, as que faltam continuam em silhueta, e a que está em andamento ganha um halo.
 
 Pausar e continuar funcionam como se espera. Um timer pausado não pula para zero nem conta como concluída uma sessão que você não terminou.
 
@@ -479,6 +492,8 @@ Par défaut, les cycles sont de 25/5/15, et vous pouvez changer chacun d’eux. 
 
 Le compte à rebours reste dans l’icône de la barre d’outils. Vous savez où vous en êtes sans rien ouvrir.
 
+Dans le popup, chaque session de concentration du cycle est une petite tomate : les terminées se remplissent de rouge, les autres restent en silhouette, et celle en cours porte un halo.
+
 La pause et la reprise fonctionnent comme prévu. Un minuteur en pause ne saute pas à zéro et ne compte pas comme terminée une session que vous n’avez pas finie.
 
 Le tic-tac et le carillon sont générés par le navigateur : aucun fichier audio à télécharger.
@@ -536,6 +551,8 @@ Gazpacho ist ein kostenloser Pomodoro-Timer für Chrome. Kein Konto, keine Werbu
 Standardmäßig laufen die Zyklen mit 25/5/15, und du kannst jeden davon ändern. Fokus, kurze und lange Pause gehen von 1 bis 1440 Minuten, und du entscheidest, wie viele Fokussitzungen vor eine lange Pause kommen.
 
 Der Countdown steht im Symbol der Symbolleiste. Du siehst, wo du bist, ohne etwas zu öffnen.
+
+Im Popup ist jede Fokussitzung des aktuellen Zyklus eine kleine Tomate: erledigte werden rot gefüllt, die noch ausstehenden bleiben eine Silhouette, und die laufende bekommt einen Lichthof.
 
 Pause und Fortsetzen funktionieren, wie man es erwartet. Ein pausierter Timer springt nicht auf null und zählt keine Sitzung als fertig, die du nicht beendet hast.
 
@@ -595,6 +612,8 @@ Gazpacho — бесплатный таймер Помодоро для Chrome. �
 
 Отсчёт виден на значке в панели инструментов. Понятно, где вы находитесь, даже ничего не открывая.
 
+В попапе каждая сессия концентрации текущего цикла — маленький помидор: завершённые заливаются красным, оставшиеся стоят силуэтом, а текущая обведена ореолом.
+
 Пауза и продолжение работают как положено. Таймер на паузе не прыгает в ноль и не засчитывает как завершённый сеанс, который вы не доработали.
 
 Тиканье и звонок синтезирует сам браузер, поэтому аудиофайлов для скачивания нет.
@@ -643,7 +662,7 @@ The capture pins the UI language to English, so the screenshots match the listin
 
 | File               | Shows                                          |
 | ------------------ | ---------------------------------------------- |
-| `1-popup.png`      | Running focus session with the dial and dots   |
+| `1-popup.png`      | Running focus session with the dial and tomatoes |
 | `2-settings.png`   | Intervals, sound and the language menu         |
 | `3-history.png`    | History card with the 14-day chart and export  |
 | `4-dark.png`       | The same popup in dark mode                    |
